@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: medpredict-postgres
+    environment:
+      POSTGRES_DB: medpredict
+      POSTGRES_USER: medpredict
+      POSTGRES_PASSWORD: medpredict
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  django:
+    build:
+      context: ./backend
+    container_name: medpredict-django
+    env_file:
+      - ./backend/.env.example
+    environment:
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    depends_on:
+      - postgres
+      - flask-ai
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+
+  flask-ai:
+    build:
+      context: ./ai-service
+    container_name: medpredict-ai
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./ai-service:/app
+
+  react:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: medpredict-react
+    depends_on:
+      - django
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+volumes:
+  postgres_data:

@@ -1,0 +1,54 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 908 >>
+stream
+0.94 0.97 1 rg
+40 772 515 40 re f
+0 g
+0.8 w
+40 768 m 555 768 l S
+BT /F2 17 Tf 1 0 0 1 50.00 794.00 Tm (Rapport Analytics MedPredict) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 779.00 Tm (Periode analysee: 30 jours) Tj ET
+BT /F1 9 Tf 1 0 0 1 370.00 779.00 Tm (Genere le 22/02/2026 21:44:08) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 744.00 Tm (Periode 30 jours) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 730.00 Tm (Total Patients 4) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 716.00 Tm (Patients Actifs 4) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 702.00 Tm (Consultations 4) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 688.00 Tm (Consultations Terminees 2) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 674.00 Tm (Consultations Annulees 0) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 660.00 Tm (Precision IA 98%) Tj ET
+BT /F1 10 Tf 1 0 0 1 50.00 646.00 Tm (Attente Moyenne 16 min) Tj ET
+0.8 w
+50 84 m 545 84 l S
+BT /F1 9 Tf 1 0 0 1 50.00 70.00 Tm (Source: tableau de bord MedPredict) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001209 00000 n 
+0000001279 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1354
+%%EOF

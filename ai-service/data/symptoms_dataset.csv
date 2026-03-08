@@ -1,0 +1,1626 @@
+fever,cough,sore_throat,fatigue,headache,body_ache,short_breath,loss_smell,nausea,diarrhea,disease
+0,0,0,0,1,1,0,1,1,0,Migraine
+0,1,0,0,1,1,1,0,0,0,Bronchiolite
+0,1,0,1,1,0,0,0,1,0,Migraine
+0,0,0,1,1,1,0,0,0,0,Otite
+0,1,1,1,0,0,1,0,0,0,Pneumonie
+0,1,0,1,1,0,0,0,0,0,Bronchite
+1,1,1,1,0,0,1,0,0,0,Pneumonie
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,1,0,1,0,0,0,1,1,Gastro-enterite
+0,1,0,1,0,0,0,0,0,0,Rhume
+0,1,0,0,0,0,0,0,0,0,Allergie respiratoire
+1,0,1,1,1,0,0,0,0,1,Grippe
+1,0,1,1,1,1,0,0,0,0,Paludisme
+0,1,0,0,0,0,1,0,1,0,Asthme
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,0,1,1,0,0,0,1,0,Migraine
+1,1,0,0,0,0,0,0,0,0,Bronchite
+1,0,1,1,1,1,0,0,0,0,Angine streptococcique
+1,1,0,0,0,1,0,0,1,1,Bronchite
+0,1,1,1,0,0,0,0,0,0,Rhume
+1,1,1,1,1,1,0,1,0,0,Grippe
+1,1,0,1,1,1,1,0,0,0,Grippe
+1,1,1,1,0,0,0,0,0,0,Laryngite
+1,0,1,0,1,1,0,0,0,1,Sinusite
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,0,0,1,1,0,0,1,1,Intoxication alimentaire
+1,0,1,1,1,0,0,0,0,0,Grippe
+1,0,1,1,0,1,0,0,1,0,Dengue
+0,0,1,1,0,0,0,0,1,1,Gastro-enterite
+1,0,0,1,1,1,1,0,1,1,Paludisme
+0,0,1,1,0,0,0,0,0,0,Pharyngite virale
+1,1,0,0,1,1,1,0,0,0,Pneumonie
+1,0,0,1,0,1,1,0,0,0,Grippe
+1,1,1,0,1,0,0,0,0,0,Bronchite
+1,0,0,1,1,0,1,0,0,1,Pneumonie
+0,0,1,0,0,1,0,0,0,0,Pharyngite virale
+0,0,0,1,0,1,0,0,0,0,Bronchite
+1,0,0,1,0,1,0,0,1,0,Intoxication alimentaire
+1,1,1,1,1,1,0,0,1,0,Grippe
+1,1,0,1,1,0,1,1,0,0,Covid-19
+1,0,0,1,1,0,0,0,0,0,Paludisme
+0,0,0,0,1,0,1,0,1,0,Migraine
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,0,1,1,1,1,0,0,0,0,Angine streptococcique
+0,1,0,1,1,1,0,0,0,0,Grippe
+0,0,0,1,1,0,0,0,0,0,Migraine
+0,0,0,1,0,1,0,0,0,1,Gastro-enterite
+1,1,1,0,0,0,0,0,0,0,Rhume
+1,0,1,0,0,1,0,0,0,0,Sinusite
+1,0,1,0,0,0,1,1,0,0,Pharyngite virale
+0,1,0,1,1,0,1,0,0,1,Covid-19
+1,0,1,1,0,1,1,0,0,0,Laryngite
+1,0,1,0,1,0,0,0,0,0,Sinusite
+1,1,0,1,1,1,0,0,1,0,Pneumonie
+0,0,0,1,1,0,0,0,0,1,Gastro-enterite
+0,1,0,0,1,0,0,0,0,0,Allergie respiratoire
+0,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+1,1,0,0,0,0,1,0,0,1,Grippe
+1,0,0,1,0,1,1,0,1,1,Paludisme
+1,0,0,1,1,1,1,0,0,0,Covid-19
+1,1,0,1,1,1,1,0,0,0,Bronchite
+0,0,0,1,0,0,0,0,0,0,Bronchite
+0,0,1,1,1,0,0,0,0,0,Angine streptococcique
+0,0,0,1,0,0,0,0,0,1,Gastro-enterite
+0,0,1,0,1,0,0,0,0,0,Angine streptococcique
+1,1,0,0,0,0,0,0,0,0,Laryngite
+1,1,1,1,0,1,0,1,0,0,Covid-19
+0,0,1,0,1,0,1,0,0,0,Asthme
+0,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,1,0,1,1,1,0,0,0,0,Pneumonie
+1,1,1,1,0,0,0,0,0,0,Grippe
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,1,0,0,0,0,0,0,0,0,Allergie respiratoire
+1,0,0,1,1,1,1,0,0,0,Dengue
+0,0,0,1,1,0,0,0,1,0,Migraine
+0,0,0,1,1,0,0,1,1,1,Intoxication alimentaire
+1,0,1,1,0,0,0,0,0,0,Bronchiolite
+1,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,0,0,1,0,0,1,1,0,1,Covid-19
+1,1,0,1,1,0,1,1,1,0,Covid-19
+1,1,0,1,0,0,0,0,1,0,Bronchiolite
+1,0,0,1,1,0,1,0,0,0,Paludisme
+1,0,1,0,0,0,0,0,0,0,Rhume
+0,0,0,1,1,0,1,0,0,0,Laryngite
+0,0,1,0,1,0,0,1,0,0,Sinusite
+1,0,0,1,0,1,1,0,0,0,Paludisme
+0,0,0,1,1,0,0,0,1,0,Sinusite
+0,0,0,1,0,0,1,0,1,0,Intoxication alimentaire
+0,0,0,1,0,0,0,0,0,0,Rhume
+1,0,0,0,1,1,0,0,0,0,Paludisme
+0,0,0,0,1,0,1,0,0,0,Laryngite
+1,0,0,0,0,0,0,0,1,1,Gastro-enterite
+1,1,1,0,0,1,1,0,1,0,Pneumonie
+0,0,1,0,1,0,0,0,0,0,Sinusite
+0,1,1,1,0,0,0,0,0,0,Rhume
+1,1,1,1,0,0,1,0,0,0,Bronchiolite
+1,1,1,1,0,0,1,0,0,0,Covid-19
+1,0,1,0,0,0,0,0,0,0,Otite
+0,1,0,0,0,0,0,0,0,0,Allergie respiratoire
+0,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+1,0,0,1,0,1,0,0,1,0,Dengue
+0,0,1,0,1,0,1,1,0,0,Covid-19
+1,1,0,1,0,0,1,0,0,0,Covid-19
+1,0,1,0,1,0,1,0,0,0,Pharyngite virale
+1,1,1,1,0,0,0,0,0,0,Grippe
+0,0,1,1,1,0,1,0,0,0,Pharyngite virale
+1,1,1,0,1,0,1,0,0,0,Pharyngite virale
+0,0,1,0,0,0,0,0,0,0,Sinusite
+0,0,1,1,0,1,0,0,1,1,Covid-19
+1,0,1,1,1,1,1,0,1,1,Paludisme
+1,0,1,0,0,0,0,0,0,0,Angine streptococcique
+1,0,1,0,1,0,1,0,0,0,Angine streptococcique
+0,0,0,0,1,1,0,0,1,1,Gastro-enterite
+1,1,0,0,0,0,1,0,0,1,Bronchiolite
+0,1,1,0,0,0,0,1,0,0,Rhume
+0,1,1,0,0,0,1,0,0,1,Bronchite
+1,1,0,1,1,1,1,1,0,0,Bronchiolite
+0,0,1,1,1,0,0,1,0,0,Dengue
+1,1,0,1,0,1,1,0,0,0,Bronchiolite
+1,0,1,0,0,1,0,0,0,1,Grippe
+0,1,1,0,1,0,0,0,1,0,Pharyngite virale
+1,0,0,0,1,1,0,0,1,0,Dengue
+0,0,0,1,1,1,0,0,1,1,Paludisme
+1,0,0,1,1,1,0,0,1,1,Gastro-enterite
+1,0,0,1,0,1,0,0,0,0,Dengue
+1,1,1,1,0,0,0,0,0,0,Laryngite
+0,0,1,0,0,0,0,0,0,0,Otite
+0,1,1,1,0,0,0,0,0,0,Laryngite
+0,1,1,0,0,0,0,0,0,0,Pharyngite virale
+0,0,1,0,0,0,1,1,1,0,Allergie respiratoire
+0,1,0,1,1,1,1,0,0,0,Bronchiolite
+1,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+0,1,1,1,1,0,1,0,0,0,Bronchiolite
+0,1,0,1,0,0,1,1,0,0,Pneumonie
+1,1,1,1,1,0,1,0,0,0,Sinusite
+1,0,0,0,1,0,0,0,1,1,Migraine
+0,0,0,0,0,1,1,0,0,0,Asthme
+0,1,0,0,0,0,0,0,1,0,Migraine
+1,1,0,1,1,0,1,0,1,0,Bronchite
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,0,0,1,0,0,0,0,1,1,Gastro-enterite
+0,1,1,1,0,0,1,1,0,0,Allergie respiratoire
+1,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,0,1,0,0,0,0,0,1,0,Angine streptococcique
+1,0,1,1,0,1,0,1,1,0,Sinusite
+1,0,1,1,1,0,0,0,1,0,Pharyngite virale
+0,0,1,0,0,0,1,0,0,0,Allergie respiratoire
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,1,1,1,0,1,0,0,1,0,Bronchite
+1,1,1,1,1,1,0,0,1,1,Paludisme
+0,0,0,1,1,0,0,0,0,1,Migraine
+1,0,0,1,1,1,0,0,1,0,Paludisme
+1,0,1,0,1,0,0,0,0,0,Angine streptococcique
+1,1,1,1,1,1,0,0,0,1,Grippe
+1,1,1,1,1,1,0,0,0,0,Grippe
+0,0,1,0,0,0,0,0,1,1,Gastro-enterite
+1,1,1,1,1,1,0,0,0,0,Grippe
+0,1,0,1,1,0,0,0,1,0,Migraine
+0,0,1,0,1,0,1,1,0,0,Sinusite
+1,0,0,0,1,1,0,0,0,0,Laryngite
+1,1,1,1,0,1,1,0,0,0,Bronchiolite
+0,0,1,0,0,0,0,0,0,0,Otite
+0,1,1,0,0,0,1,0,1,0,Laryngite
+0,0,0,1,1,0,0,0,1,1,Gastro-enterite
+1,1,1,1,0,0,0,0,0,0,Covid-19
+0,1,1,0,1,0,0,0,0,0,Bronchite
+0,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+1,1,1,0,1,1,1,0,0,0,Sinusite
+1,0,0,1,1,1,0,0,0,1,Dengue
+0,1,1,1,0,0,0,0,0,0,Allergie respiratoire
+0,1,0,1,1,0,1,0,0,0,Asthme
+1,1,0,1,0,1,1,1,1,0,Covid-19
+1,1,1,0,1,1,0,0,0,0,Grippe
+0,1,1,0,1,0,0,0,0,0,Allergie respiratoire
+1,1,1,1,0,0,1,1,1,0,Pharyngite virale
+0,1,0,1,1,0,0,0,0,0,Sinusite
+1,1,1,1,1,0,0,0,1,0,Sinusite
+0,1,1,0,1,1,0,1,0,0,Pharyngite virale
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,1,0,0,0,1,1,0,0,0,Asthme
+1,1,1,0,1,0,1,1,0,0,Covid-19
+0,0,1,1,1,0,0,0,0,0,Sinusite
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,0,1,1,1,0,1,1,0,0,Pharyngite virale
+1,1,0,1,0,0,0,0,0,0,Grippe
+0,0,1,0,0,0,1,0,0,0,Sinusite
+1,1,0,1,0,1,0,0,0,0,Asthme
+0,1,0,1,0,0,0,0,0,0,Laryngite
+0,0,0,1,0,0,1,0,0,0,Migraine
+0,0,0,0,0,0,0,0,1,1,Intoxication alimentaire
+1,1,0,1,0,0,0,0,0,0,Pneumonie
+1,1,0,1,1,1,1,0,0,0,Pneumonie
+0,1,0,1,0,1,0,0,0,1,Bronchite
+1,1,1,0,0,1,1,0,0,0,Allergie respiratoire
+1,0,1,1,0,1,1,0,0,1,Angine streptococcique
+0,1,1,0,0,1,1,0,0,0,Rhume
+1,0,0,1,1,1,1,0,0,0,Grippe
+0,1,1,1,0,0,1,0,1,0,Pneumonie
+1,1,0,1,0,1,1,0,0,0,Bronchite
+0,1,0,1,0,0,1,0,0,0,Bronchite
+1,1,0,0,1,1,0,0,0,0,Pneumonie
+1,1,0,1,0,1,0,0,0,1,Grippe
+0,1,1,1,1,0,1,1,0,0,Pharyngite virale
+1,0,0,0,1,1,0,0,0,0,Dengue
+0,1,0,0,1,0,1,0,0,0,Asthme
+1,1,0,0,0,0,0,0,0,0,Otite
+1,0,1,1,0,0,1,1,1,0,Bronchiolite
+0,1,0,0,1,0,1,1,0,0,Rhume
+1,1,1,1,0,0,1,0,0,1,Covid-19
+1,1,0,1,0,1,1,0,0,0,Bronchite
+1,1,0,0,0,0,1,0,0,0,Rhume
+1,0,0,1,0,1,1,0,0,0,Grippe
+1,0,0,0,1,1,0,0,1,0,Migraine
+0,1,1,1,0,0,1,1,0,0,Bronchiolite
+0,0,1,0,1,0,0,0,0,0,Laryngite
+1,0,0,1,0,0,0,0,0,1,Gastro-enterite
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+0,0,0,0,1,0,1,0,1,1,Intoxication alimentaire
+1,0,1,1,1,0,0,0,1,0,Grippe
+0,0,1,1,1,1,1,0,1,0,Asthme
+1,0,1,1,1,0,1,0,0,0,Angine streptococcique
+0,0,0,0,1,0,0,0,1,0,Sinusite
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,0,1,1,0,1,0,0,0,0,Otite
+1,0,0,1,1,1,1,0,1,0,Paludisme
+1,1,1,1,0,1,1,0,0,0,Grippe
+1,0,0,1,0,1,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,0,0,0,0,0,Rhume
+0,0,0,1,0,0,0,0,0,0,Otite
+0,0,0,1,0,0,0,0,1,1,Otite
+0,1,1,1,0,1,0,0,0,0,Rhume
+1,0,0,1,1,0,1,0,0,0,Covid-19
+0,1,1,0,0,0,0,0,1,0,Bronchite
+1,0,1,0,1,0,0,0,0,0,Sinusite
+1,1,1,1,1,1,0,0,0,0,Grippe
+1,1,1,0,0,0,0,0,0,0,Laryngite
+1,1,0,0,1,0,0,0,1,0,Bronchite
+1,0,0,0,1,1,0,0,1,0,Paludisme
+1,1,1,0,0,1,1,1,0,0,Pneumonie
+1,0,1,1,0,0,1,1,0,0,Bronchiolite
+0,1,0,0,1,1,1,0,0,0,Asthme
+1,0,0,1,0,1,0,0,1,1,Gastro-enterite
+1,1,1,0,0,0,0,0,0,0,Angine streptococcique
+0,0,0,0,1,0,0,0,1,0,Migraine
+1,1,1,0,1,0,1,0,0,0,Bronchite
+0,1,0,1,0,0,1,0,0,0,Asthme
+1,0,0,1,1,1,0,0,0,0,Paludisme
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+0,1,0,1,1,0,1,0,0,0,Covid-19
+1,0,1,1,1,1,0,0,1,0,Grippe
+0,0,1,1,1,1,0,0,0,0,Pharyngite virale
+1,1,1,1,0,0,0,0,1,0,Pharyngite virale
+1,0,0,1,1,1,0,0,1,0,Dengue
+1,1,1,1,0,1,0,0,0,0,Paludisme
+1,0,0,1,1,0,0,0,0,1,Paludisme
+1,0,0,1,1,1,1,0,0,1,Grippe
+1,1,0,1,0,1,1,0,0,0,Pneumonie
+1,1,0,1,1,1,1,1,0,0,Covid-19
+0,1,0,1,0,0,1,1,1,0,Bronchiolite
+1,0,0,1,0,1,0,0,1,0,Grippe
+0,0,1,1,0,0,0,0,0,0,Angine streptococcique
+0,0,0,1,1,0,0,0,1,0,Migraine
+0,1,0,1,0,1,1,0,0,0,Grippe
+0,0,1,1,0,0,1,0,1,0,Bronchite
+0,1,1,1,0,0,1,0,0,0,Allergie respiratoire
+0,1,0,1,1,0,1,0,0,0,Allergie respiratoire
+1,1,0,1,1,0,0,1,0,0,Sinusite
+1,1,1,0,0,1,0,0,1,0,Bronchiolite
+1,1,1,1,0,0,1,0,0,0,Rhume
+0,0,0,0,1,0,0,0,0,0,Laryngite
+0,0,0,1,1,1,0,0,0,0,Paludisme
+0,1,0,1,0,0,1,0,0,1,Pneumonie
+0,0,0,0,1,0,0,1,0,0,Dengue
+0,1,1,1,1,1,0,1,1,0,Pharyngite virale
+0,0,1,0,1,0,1,1,0,0,Sinusite
+0,1,1,0,0,1,0,0,0,0,Laryngite
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,0,1,0,1,1,0,0,0,0,Sinusite
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+1,0,1,0,0,0,0,0,0,0,Pharyngite virale
+1,1,0,0,1,0,1,0,0,0,Bronchiolite
+1,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,0,1,1,0,1,0,0,0,0,Grippe
+1,1,0,1,1,1,1,1,0,0,Covid-19
+0,0,0,0,0,0,1,0,0,0,Asthme
+1,1,0,1,1,1,1,0,0,0,Grippe
+1,0,1,1,1,0,0,0,0,0,Sinusite
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,0,1,0,0,0,0,0,0,0,Angine streptococcique
+1,1,0,1,0,0,0,0,0,0,Rhume
+0,0,0,0,0,0,0,1,0,1,Gastro-enterite
+0,0,0,1,1,0,1,0,0,0,Asthme
+0,0,1,1,1,1,0,0,0,0,Sinusite
+0,1,0,0,0,0,0,0,0,1,Otite
+0,1,0,1,0,0,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,0,0,0,0,0,Rhume
+0,1,0,1,0,0,1,0,1,0,Allergie respiratoire
+1,1,0,1,1,1,1,0,0,0,Covid-19
+1,0,0,1,1,1,0,0,1,1,Paludisme
+1,0,1,0,1,1,0,0,1,0,Pharyngite virale
+0,1,1,0,0,0,1,0,0,0,Allergie respiratoire
+0,0,1,1,1,0,0,0,0,0,Sinusite
+0,0,0,1,0,0,0,0,0,1,Gastro-enterite
+1,0,0,1,1,0,0,0,1,0,Paludisme
+1,0,0,0,0,0,1,0,0,0,Pneumonie
+0,1,1,0,0,0,0,1,0,0,Laryngite
+0,1,0,0,1,0,1,0,0,0,Asthme
+1,0,1,1,0,0,0,0,0,0,Otite
+0,1,0,1,1,1,1,0,1,0,Pneumonie
+1,0,1,1,0,0,0,1,0,0,Otite
+0,1,1,0,0,1,0,0,1,0,Rhume
+0,0,0,1,1,1,0,0,1,0,Migraine
+1,0,0,0,0,0,0,0,1,0,Intoxication alimentaire
+0,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+0,1,1,0,1,0,0,1,1,0,Allergie respiratoire
+1,0,0,1,0,0,1,0,0,0,Allergie respiratoire
+1,1,0,1,1,1,0,1,0,1,Pneumonie
+1,1,0,1,0,1,0,0,0,1,Pneumonie
+0,1,0,1,0,1,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,1,1,1,0,0,Asthme
+1,1,0,1,1,0,1,0,0,0,Bronchiolite
+0,1,1,0,1,0,0,0,0,0,Sinusite
+0,1,1,1,0,0,0,0,0,0,Rhume
+0,1,0,1,1,0,1,0,0,0,Bronchite
+1,1,1,1,0,1,0,0,1,0,Grippe
+1,1,1,0,0,0,1,1,1,0,Covid-19
+0,1,1,0,1,0,0,0,0,0,Bronchite
+0,0,0,1,0,1,1,0,1,1,Intoxication alimentaire
+1,1,0,1,0,0,1,1,0,0,Covid-19
+1,0,0,1,1,0,1,0,0,1,Dengue
+0,0,0,0,1,1,0,0,1,0,Migraine
+1,0,0,0,0,1,0,0,0,0,Otite
+1,1,1,1,1,1,0,0,0,0,Grippe
+0,1,0,1,0,1,1,0,0,0,Asthme
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,1,0,0,1,0,0,1,0,0,Covid-19
+1,0,0,1,1,1,0,0,0,0,Paludisme
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,0,1,0,0,0,0,0,0,1,Pharyngite virale
+1,1,1,0,0,0,0,0,1,0,Grippe
+1,0,1,1,0,1,0,0,0,0,Pharyngite virale
+1,0,1,0,0,1,0,0,0,0,Bronchiolite
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+0,1,1,0,1,0,0,0,0,0,Otite
+0,0,0,0,1,0,0,0,0,0,Otite
+1,0,0,0,0,1,0,0,1,1,Gastro-enterite
+1,1,1,0,1,1,0,0,0,0,Pharyngite virale
+1,0,0,1,0,1,1,0,0,0,Paludisme
+0,0,1,1,1,0,0,0,0,0,Allergie respiratoire
+1,1,0,1,1,0,1,0,0,0,Pneumonie
+1,1,1,0,0,1,0,0,0,0,Angine streptococcique
+0,1,1,1,0,0,1,0,0,0,Laryngite
+1,1,0,0,0,1,1,1,0,0,Covid-19
+0,1,1,1,0,1,0,0,0,0,Grippe
+1,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,0,1,0,1,0,Asthme
+0,0,0,0,0,1,0,0,0,0,Allergie respiratoire
+1,1,0,0,0,1,1,0,0,1,Asthme
+0,0,0,1,0,1,0,0,1,1,Gastro-enterite
+1,0,0,1,0,1,0,0,0,0,Covid-19
+0,1,0,1,0,0,0,0,0,0,Bronchiolite
+1,0,1,0,0,1,0,0,0,0,Angine streptococcique
+0,0,0,1,1,0,0,0,0,0,Migraine
+0,0,1,1,0,0,0,0,0,0,Otite
+1,1,0,0,1,1,1,0,0,0,Pneumonie
+0,0,1,1,0,0,0,0,0,0,Allergie respiratoire
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,0,0,1,0,1,0,0,1,1,Dengue
+1,1,0,1,1,1,1,1,0,0,Covid-19
+0,0,1,1,1,1,1,0,0,0,Laryngite
+1,0,0,0,1,1,0,0,1,0,Paludisme
+0,1,1,0,0,0,0,0,1,0,Allergie respiratoire
+1,1,0,1,1,1,1,1,1,1,Covid-19
+1,0,0,1,1,1,0,0,1,0,Paludisme
+0,0,0,1,0,0,0,0,1,0,Migraine
+1,0,1,1,0,0,1,0,0,0,Rhume
+1,1,0,1,0,0,1,0,1,0,Pneumonie
+1,1,1,0,1,0,1,0,1,0,Covid-19
+0,1,1,0,0,1,1,0,0,0,Allergie respiratoire
+1,1,1,1,0,0,1,0,1,0,Laryngite
+0,1,1,0,1,0,0,0,1,1,Pharyngite virale
+0,0,1,1,0,0,0,0,0,0,Laryngite
+1,1,1,0,0,0,0,0,0,0,Laryngite
+1,0,1,1,0,1,1,0,0,1,Dengue
+1,1,1,0,1,1,1,0,0,0,Bronchite
+1,0,0,0,0,1,0,0,1,1,Intoxication alimentaire
+0,1,1,1,1,1,0,0,0,0,Bronchite
+1,1,0,1,1,0,1,1,1,0,Covid-19
+0,0,0,1,1,0,0,0,0,0,Allergie respiratoire
+1,1,1,0,0,0,1,0,1,0,Bronchite
+0,1,0,1,0,0,1,0,1,0,Pneumonie
+1,0,0,0,0,0,0,0,1,0,Laryngite
+1,1,1,1,1,0,0,0,0,0,Pneumonie
+1,0,1,1,0,1,0,0,0,0,Angine streptococcique
+1,1,1,1,1,1,1,1,0,1,Covid-19
+1,1,0,1,0,1,1,0,0,0,Covid-19
+1,1,0,1,1,1,0,0,0,0,Grippe
+0,0,1,1,0,0,0,1,0,0,Laryngite
+0,0,0,1,0,0,0,0,1,0,Migraine
+1,0,0,1,1,1,1,0,0,0,Sinusite
+0,0,0,1,1,0,0,1,0,0,Migraine
+1,0,0,1,1,1,0,0,1,1,Dengue
+1,1,0,1,1,1,0,0,0,0,Dengue
+0,1,0,0,1,1,1,0,0,0,Covid-19
+1,0,0,1,0,1,0,0,1,1,Paludisme
+1,0,0,0,0,1,1,0,0,0,Paludisme
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,0,1,0,1,1,0,1,1,Intoxication alimentaire
+1,1,0,1,1,0,0,1,1,0,Covid-19
+1,0,1,1,1,1,0,0,1,0,Angine streptococcique
+0,0,0,1,1,1,0,0,0,1,Paludisme
+0,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+0,1,1,0,0,0,1,0,0,0,Laryngite
+0,0,1,1,1,0,0,0,1,1,Gastro-enterite
+0,1,0,0,1,1,1,0,0,0,Bronchiolite
+1,0,0,1,0,1,0,0,0,0,Dengue
+1,0,0,0,1,1,0,0,0,0,Dengue
+1,0,0,1,0,1,0,0,0,0,Paludisme
+0,0,1,1,1,0,0,0,0,0,Laryngite
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,1,0,1,0,0,1,0,0,0,Covid-19
+1,1,1,0,1,1,1,0,0,0,Grippe
+1,0,1,1,1,1,0,0,0,0,Dengue
+0,1,0,0,0,0,1,0,1,0,Asthme
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,0,0,1,1,1,1,0,0,0,Paludisme
+1,1,1,0,1,0,0,0,0,0,Laryngite
+1,0,1,0,0,0,1,0,1,0,Angine streptococcique
+1,1,0,0,0,0,1,0,1,1,Asthme
+1,1,1,1,1,0,0,0,0,0,Bronchiolite
+1,1,1,1,0,0,0,0,0,0,Paludisme
+0,1,0,1,0,1,1,1,0,0,Covid-19
+0,1,0,0,1,0,0,0,0,0,Bronchite
+0,0,1,0,1,1,0,0,1,0,Migraine
+1,1,0,0,1,1,1,0,0,0,Pneumonie
+1,0,0,0,1,0,0,0,1,1,Gastro-enterite
+1,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,0,1,1,1,1,0,0,0,0,Grippe
+1,0,0,0,0,0,0,0,0,1,Gastro-enterite
+0,1,1,1,0,1,0,1,0,0,Covid-19
+0,1,1,0,1,0,1,0,0,0,Asthme
+1,1,0,1,1,0,1,0,1,0,Covid-19
+1,1,0,0,0,1,0,1,0,0,Grippe
+1,0,0,0,1,0,1,0,1,0,Dengue
+0,1,0,0,1,0,1,0,0,0,Asthme
+0,1,1,1,1,1,1,0,0,0,Laryngite
+0,1,0,1,1,1,0,0,0,1,Grippe
+0,1,0,1,0,0,0,0,0,0,Bronchite
+0,1,1,1,0,1,0,0,1,1,Gastro-enterite
+0,0,1,1,1,0,0,0,0,1,Angine streptococcique
+0,0,1,1,0,1,0,0,0,0,Rhume
+1,0,0,0,0,1,0,0,0,0,Bronchite
+0,1,0,0,1,0,1,0,0,0,Asthme
+1,0,0,1,1,1,0,0,0,0,Paludisme
+0,0,0,1,0,1,0,0,0,0,Paludisme
+1,1,0,1,0,0,1,0,0,0,Bronchite
+0,1,0,0,0,0,1,0,0,0,Allergie respiratoire
+1,0,1,1,1,1,1,0,0,0,Grippe
+0,0,0,0,1,0,0,0,0,0,Migraine
+0,0,0,1,1,0,0,0,0,0,Otite
+0,0,0,0,0,0,1,0,0,0,Asthme
+1,1,0,1,0,1,0,0,0,1,Grippe
+1,1,1,1,0,0,0,1,0,0,Bronchiolite
+1,0,1,1,1,1,0,1,0,0,Angine streptococcique
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,0,1,1,1,1,0,0,0,0,Paludisme
+0,1,0,0,0,0,0,0,0,0,Rhume
+1,1,0,0,0,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,0,0,1,0,1,0,0,1,0,Paludisme
+0,0,0,1,0,0,0,0,0,1,Intoxication alimentaire
+1,1,0,0,0,1,1,0,0,0,Grippe
+0,0,1,0,1,0,0,0,1,1,Gastro-enterite
+1,1,1,1,1,1,0,0,0,0,Bronchiolite
+1,1,0,0,0,1,0,0,0,0,Pneumonie
+0,0,1,1,0,0,1,0,0,0,Pharyngite virale
+1,1,1,1,1,1,0,0,0,0,Grippe
+0,0,1,1,0,0,0,0,0,0,Otite
+0,0,1,0,0,0,0,1,0,0,Otite
+1,0,0,1,1,0,0,0,0,0,Sinusite
+1,0,0,1,1,1,1,1,0,0,Covid-19
+1,1,1,1,0,0,0,0,0,0,Angine streptococcique
+0,1,1,0,0,0,0,1,0,0,Rhume
+1,1,1,0,1,1,1,0,0,0,Angine streptococcique
+0,1,0,1,1,0,0,0,0,0,Paludisme
+0,1,0,0,0,1,0,0,0,0,Rhume
+1,0,0,1,0,1,0,0,1,0,Paludisme
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,0,0,0,1,0,0,0,0,0,Sinusite
+0,1,0,0,0,0,0,0,0,0,Allergie respiratoire
+1,0,0,1,0,1,0,0,0,0,Paludisme
+1,0,1,0,1,1,0,0,0,1,Dengue
+0,1,0,1,1,0,1,0,0,0,Asthme
+0,0,0,1,1,1,0,0,1,1,Intoxication alimentaire
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,1,0,1,1,0,1,0,1,0,Migraine
+0,1,0,0,1,0,1,1,0,0,Asthme
+1,0,0,0,0,1,0,0,1,1,Intoxication alimentaire
+1,0,1,0,1,1,0,0,0,0,Otite
+1,0,0,0,1,0,1,0,0,0,Asthme
+1,0,1,0,0,0,0,0,0,0,Pharyngite virale
+0,0,0,1,0,0,0,0,1,0,Intoxication alimentaire
+1,1,0,1,0,0,1,0,0,1,Bronchiolite
+0,0,0,1,1,0,0,0,1,0,Migraine
+0,0,1,1,1,0,1,0,0,0,Pharyngite virale
+1,1,1,1,0,0,1,0,0,0,Bronchite
+1,1,0,0,0,0,0,0,0,0,Bronchite
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,1,0,1,0,0,0,1,0,1,Rhume
+1,0,1,1,0,1,0,0,1,0,Paludisme
+1,1,1,1,1,1,1,1,0,0,Grippe
+1,0,1,0,0,0,0,0,0,0,Angine streptococcique
+0,1,0,0,0,1,0,0,0,0,Asthme
+1,0,1,1,1,0,0,0,0,1,Angine streptococcique
+0,0,1,0,0,1,0,0,0,0,Allergie respiratoire
+0,1,1,1,0,0,0,0,0,1,Rhume
+1,1,0,1,0,1,1,0,0,0,Covid-19
+0,1,0,0,1,0,0,0,0,0,Asthme
+1,0,1,1,1,1,0,0,0,0,Otite
+1,0,0,1,1,0,0,0,0,1,Paludisme
+1,0,1,0,1,0,0,0,0,0,Migraine
+1,1,1,0,1,0,0,0,0,1,Pneumonie
+0,1,1,0,1,1,0,0,0,0,Rhume
+0,0,1,0,0,0,0,1,0,0,Allergie respiratoire
+0,0,0,1,1,1,1,0,0,0,Pneumonie
+1,1,0,1,0,1,0,0,0,0,Otite
+1,0,1,1,0,0,0,0,0,0,Angine streptococcique
+1,1,0,1,0,1,0,0,1,0,Paludisme
+1,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,0,0,0,1,1,1,0,0,0,Asthme
+1,0,0,1,1,1,1,0,0,0,Dengue
+0,0,1,1,1,1,0,0,0,0,Sinusite
+0,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+0,0,0,0,0,0,1,0,1,0,Bronchite
+0,1,0,0,1,0,1,0,0,0,Asthme
+0,0,1,0,1,0,0,0,1,0,Otite
+1,0,1,0,1,1,0,0,0,0,Angine streptococcique
+0,0,0,1,0,1,0,0,1,1,Intoxication alimentaire
+0,0,0,1,0,0,1,0,0,0,Allergie respiratoire
+0,0,1,0,1,0,0,0,0,0,Pharyngite virale
+0,1,0,0,1,0,1,0,0,1,Covid-19
+0,0,0,0,1,1,0,0,0,0,Dengue
+0,1,0,0,0,1,0,0,0,0,Pharyngite virale
+1,0,0,1,1,1,1,0,0,0,Paludisme
+1,0,1,0,1,0,0,1,0,0,Angine streptococcique
+1,0,0,0,1,1,0,0,1,0,Dengue
+1,0,1,0,1,1,0,0,0,0,Angine streptococcique
+0,0,1,0,0,1,0,0,0,0,Otite
+1,0,0,1,0,1,0,0,1,0,Grippe
+1,0,0,0,0,1,0,0,0,0,Angine streptococcique
+1,0,1,1,0,0,0,0,0,0,Angine streptococcique
+0,1,1,1,1,0,0,0,0,0,Allergie respiratoire
+0,0,1,0,1,0,0,0,0,0,Allergie respiratoire
+0,0,1,0,1,0,0,0,1,0,Allergie respiratoire
+1,0,1,0,1,0,1,0,0,0,Sinusite
+0,1,1,0,0,0,0,1,0,0,Rhume
+0,0,1,1,1,0,0,0,0,0,Otite
+1,1,0,1,0,0,0,0,0,0,Grippe
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,1,1,0,1,0,0,0,0,0,Allergie respiratoire
+1,0,0,0,1,1,0,0,1,0,Migraine
+0,0,0,0,1,0,0,0,0,1,Migraine
+0,0,1,0,1,0,0,0,1,1,Gastro-enterite
+1,0,1,0,1,1,0,0,1,0,Angine streptococcique
+1,1,1,0,0,0,0,1,0,0,Rhume
+1,1,0,1,0,0,1,0,0,0,Bronchite
+1,1,0,0,0,0,1,0,0,0,Bronchiolite
+0,0,0,1,1,0,0,0,0,0,Otite
+0,0,1,0,1,1,1,0,0,0,Grippe
+0,1,0,0,1,0,0,0,0,0,Rhume
+0,1,0,1,0,1,1,0,0,0,Bronchite
+1,0,0,0,0,0,1,0,0,0,Asthme
+1,1,0,1,1,0,0,0,1,0,Bronchite
+1,0,1,0,1,0,0,0,0,0,Angine streptococcique
+1,1,0,1,1,0,1,0,0,0,Covid-19
+0,0,1,0,0,1,1,0,0,0,Angine streptococcique
+0,0,0,0,1,1,0,0,1,1,Migraine
+1,1,0,1,0,0,1,0,0,0,Bronchiolite
+0,0,0,1,0,0,1,0,0,0,Laryngite
+1,1,1,0,1,0,1,0,0,0,Bronchiolite
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,0,0,1,1,0,0,1,1,0,Paludisme
+0,1,0,0,0,0,0,1,0,0,Allergie respiratoire
+1,0,1,1,1,0,1,1,0,0,Angine streptococcique
+0,1,1,0,1,1,0,0,0,0,Rhume
+0,0,0,0,0,1,0,0,1,1,Gastro-enterite
+0,0,1,0,1,0,0,0,1,0,Sinusite
+0,1,0,0,1,0,1,0,0,0,Asthme
+1,0,0,1,0,1,0,0,1,1,Gastro-enterite
+1,0,0,0,1,0,0,1,0,1,Covid-19
+1,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+0,0,1,0,1,1,1,0,0,1,Migraine
+0,1,0,0,0,1,1,0,0,0,Bronchiolite
+0,0,0,1,1,0,0,0,0,0,Otite
+1,0,1,1,0,0,0,0,0,1,Angine streptococcique
+1,0,0,1,0,1,0,0,1,1,Gastro-enterite
+1,1,0,1,0,1,0,0,1,0,Paludisme
+0,0,1,0,0,0,0,0,1,0,Migraine
+0,1,1,0,0,0,1,0,0,0,Pharyngite virale
+1,1,1,0,1,0,1,0,0,0,Grippe
+0,0,0,1,1,0,0,0,1,1,Gastro-enterite
+1,0,0,1,1,1,0,0,1,0,Paludisme
+1,1,1,1,1,1,0,0,0,0,Angine streptococcique
+1,1,1,1,0,0,0,0,0,0,Angine streptococcique
+0,0,1,0,0,0,1,0,0,0,Allergie respiratoire
+0,1,1,1,1,1,1,0,0,0,Pneumonie
+0,0,1,0,1,0,1,0,1,0,Allergie respiratoire
+0,0,1,1,0,0,0,0,0,0,Pharyngite virale
+1,1,0,0,1,1,0,0,0,0,Dengue
+0,0,0,1,1,1,0,0,1,0,Dengue
+0,1,1,1,0,0,0,0,0,0,Sinusite
+1,0,0,1,0,0,0,0,0,0,Bronchite
+1,1,0,1,0,1,1,0,0,0,Grippe
+1,0,1,1,1,0,0,0,0,1,Paludisme
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,1,0,0,1,0,0,0,0,1,Otite
+0,0,1,1,1,0,0,0,0,0,Sinusite
+0,0,0,0,0,0,1,1,1,1,Gastro-enterite
+1,0,0,0,1,0,0,0,1,0,Sinusite
+1,1,0,0,0,1,0,0,0,0,Bronchite
+0,0,1,0,1,0,0,0,0,0,Sinusite
+0,1,1,0,1,1,0,0,1,1,Allergie respiratoire
+0,1,0,1,1,0,1,0,0,0,Covid-19
+1,1,1,0,0,0,0,0,0,1,Bronchiolite
+1,0,0,1,0,1,0,0,1,0,Grippe
+1,0,0,1,1,1,0,0,0,0,Paludisme
+1,0,0,1,1,0,0,0,1,0,Paludisme
+1,1,0,1,0,0,0,0,1,0,Bronchiolite
+0,1,0,0,0,0,0,0,0,0,Pharyngite virale
+0,0,1,1,0,0,0,0,0,0,Pharyngite virale
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,1,0,1,0,0,1,0,0,0,Pneumonie
+0,0,0,1,0,0,1,0,0,1,Laryngite
+0,0,0,1,1,1,0,0,1,1,Intoxication alimentaire
+1,0,0,0,0,1,0,0,0,0,Paludisme
+0,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+1,0,0,1,0,1,1,0,1,0,Paludisme
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,0,1,0,0,1,0,0,0,0,Rhume
+1,1,0,1,1,1,1,0,1,1,Dengue
+0,0,0,0,1,0,0,0,1,0,Migraine
+1,0,0,0,0,0,0,0,0,1,Intoxication alimentaire
+1,1,0,0,0,0,1,0,0,0,Asthme
+1,1,0,1,1,1,1,0,1,0,Grippe
+1,1,1,1,0,1,0,0,1,1,Pharyngite virale
+0,0,1,1,0,1,0,0,0,0,Grippe
+0,0,1,1,0,1,0,0,1,1,Pharyngite virale
+0,0,0,0,0,0,1,0,1,1,Gastro-enterite
+1,1,0,1,0,0,0,0,0,1,Dengue
+0,0,0,1,1,0,0,1,0,0,Sinusite
+1,1,0,0,0,1,1,0,0,1,Pneumonie
+1,1,1,0,1,1,1,0,0,0,Pharyngite virale
+1,1,0,0,0,1,1,0,1,0,Pneumonie
+0,1,0,0,0,0,1,0,0,0,Bronchite
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,0,0,0,0,1,0,0,1,1,Intoxication alimentaire
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,0,0,1,1,0,0,0,0,0,Pneumonie
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+1,1,0,1,0,0,1,1,1,1,Covid-19
+1,0,0,1,0,1,1,0,1,0,Paludisme
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,0,0,1,0,1,1,0,0,0,Paludisme
+0,1,1,0,1,0,1,0,0,0,Pharyngite virale
+1,1,0,1,0,0,1,0,0,0,Bronchiolite
+1,0,1,0,1,0,0,0,1,1,Otite
+1,0,0,1,1,1,1,1,0,0,Dengue
+0,1,0,0,1,0,0,0,0,1,Rhume
+0,1,0,1,1,0,1,0,0,0,Laryngite
+1,1,0,0,1,0,1,0,0,0,Pneumonie
+0,0,0,1,0,0,0,0,0,0,Otite
+0,0,0,1,1,1,1,0,0,0,Sinusite
+0,0,0,1,1,1,0,0,1,0,Migraine
+1,0,0,1,0,1,0,0,1,1,Intoxication alimentaire
+1,1,1,1,1,0,0,0,0,0,Laryngite
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,0,1,0,0,1,0,1,1,0,Allergie respiratoire
+0,1,1,0,0,0,0,0,0,0,Laryngite
+1,0,0,1,1,1,1,1,0,0,Dengue
+1,0,0,1,1,1,0,1,0,0,Grippe
+1,1,0,0,1,0,1,0,0,0,Bronchite
+0,1,1,0,0,1,0,0,1,0,Rhume
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,1,0,1,1,1,1,1,0,1,Pneumonie
+0,0,1,1,1,0,0,0,0,0,Laryngite
+0,0,1,0,0,0,0,0,0,0,Otite
+1,1,1,0,0,0,0,0,0,0,Rhume
+1,1,1,1,1,0,0,0,0,0,Sinusite
+0,0,1,1,0,1,1,0,0,0,Angine streptococcique
+0,0,0,1,0,1,1,0,1,0,Migraine
+0,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,1,1,1,1,0,0,0,0,0,Sinusite
+0,1,1,1,0,0,0,0,0,0,Allergie respiratoire
+0,1,0,1,0,0,1,1,0,0,Asthme
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,1,1,1,0,0,1,0,0,0,Pneumonie
+1,0,0,1,1,0,0,0,1,0,Intoxication alimentaire
+0,1,1,0,0,1,1,0,0,0,Pneumonie
+1,0,1,0,0,1,0,1,0,0,Angine streptococcique
+0,1,0,0,0,0,1,0,0,0,Bronchiolite
+0,1,1,1,0,0,0,0,0,0,Asthme
+1,0,1,0,1,1,0,0,1,0,Dengue
+0,0,1,1,0,0,1,0,1,0,Laryngite
+1,1,1,1,1,1,1,0,0,0,Bronchiolite
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,1,1,1,1,1,0,0,1,0,Dengue
+1,1,1,1,1,1,1,0,0,0,Grippe
+0,0,0,1,0,1,0,0,1,1,Gastro-enterite
+0,1,1,0,1,0,1,0,0,0,Rhume
+1,1,0,1,1,1,0,0,0,0,Grippe
+0,1,0,0,1,0,1,0,1,0,Asthme
+1,1,1,1,0,1,0,0,0,0,Laryngite
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,1,0,1,0,0,1,0,1,0,Asthme
+1,0,1,1,0,1,1,0,0,0,Allergie respiratoire
+0,0,0,0,1,0,0,0,1,0,Migraine
+1,1,0,0,0,0,1,0,0,0,Bronchite
+0,0,0,0,0,1,0,1,1,1,Gastro-enterite
+0,0,1,1,1,1,0,0,0,0,Laryngite
+1,0,0,0,0,0,1,1,1,0,Allergie respiratoire
+0,1,0,1,1,0,1,0,0,0,Sinusite
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,1,0,1,1,1,0,0,1,0,Dengue
+1,0,0,0,1,1,0,0,1,0,Paludisme
+1,0,0,1,1,1,0,0,1,0,Migraine
+0,0,1,0,0,0,1,1,0,0,Allergie respiratoire
+1,0,1,1,0,1,0,0,1,0,Angine streptococcique
+1,1,0,1,0,1,1,0,0,0,Covid-19
+0,0,1,1,0,0,1,0,0,1,Otite
+0,1,1,0,1,0,1,0,0,0,Otite
+1,0,1,1,1,1,1,0,1,0,Grippe
+0,0,1,1,0,0,0,0,0,0,Laryngite
+1,1,1,0,0,1,0,0,0,0,Rhume
+1,0,1,0,0,1,1,0,1,1,Gastro-enterite
+0,1,0,0,0,0,0,0,1,1,Gastro-enterite
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,0,0,1,1,0,0,0,0,1,Migraine
+1,0,0,0,1,1,0,0,1,1,Paludisme
+1,1,0,1,0,1,1,0,0,0,Covid-19
+0,1,0,0,1,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,1,1,Gastro-enterite
+1,0,0,0,0,0,1,0,1,1,Intoxication alimentaire
+1,1,0,1,0,0,1,0,0,0,Bronchite
+0,0,0,1,1,0,1,0,0,0,Otite
+0,0,1,0,0,0,0,0,0,0,Rhume
+0,1,1,0,0,0,1,0,0,0,Allergie respiratoire
+0,1,0,0,0,0,1,0,0,0,Allergie respiratoire
+0,1,1,1,1,1,0,0,0,0,Bronchiolite
+1,0,1,0,1,0,0,0,1,1,Intoxication alimentaire
+0,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,1,0,1,0,1,0,0,1,0,Covid-19
+1,0,1,1,1,1,1,0,0,0,Angine streptococcique
+0,1,1,1,1,0,1,0,0,0,Pneumonie
+0,1,0,1,0,0,1,0,0,0,Bronchite
+1,1,1,0,1,1,1,0,1,0,Covid-19
+1,1,0,0,1,0,1,0,0,1,Covid-19
+1,1,1,1,1,1,1,0,0,0,Pneumonie
+0,0,0,0,1,0,0,0,1,0,Gastro-enterite
+1,0,0,1,0,0,1,0,1,1,Intoxication alimentaire
+0,0,1,1,1,0,0,0,0,0,Sinusite
+0,0,0,0,0,0,0,0,1,1,Gastro-enterite
+0,0,1,0,1,0,0,0,0,0,Rhume
+1,1,1,0,0,1,0,0,0,0,Laryngite
+1,1,1,1,0,0,1,0,0,0,Covid-19
+1,1,1,1,1,1,0,0,0,0,Angine streptococcique
+1,0,0,0,0,1,0,0,0,1,Paludisme
+0,1,1,0,0,1,1,0,0,0,Rhume
+0,0,1,1,0,0,1,0,0,0,Asthme
+1,0,1,1,1,0,1,0,0,0,Grippe
+1,0,0,1,1,1,0,0,0,0,Paludisme
+0,0,1,1,0,0,0,0,0,0,Bronchiolite
+0,1,0,0,1,0,1,0,0,1,Bronchite
+1,0,0,0,0,1,0,0,1,1,Dengue
+0,1,0,1,1,1,0,0,1,0,Intoxication alimentaire
+1,1,1,0,0,0,0,0,0,0,Covid-19
+0,0,0,0,1,0,0,1,0,0,Rhume
+0,0,0,1,1,0,0,0,0,1,Gastro-enterite
+1,0,1,0,0,0,1,1,0,0,Otite
+0,1,1,0,0,0,0,0,0,0,Laryngite
+1,0,0,1,1,0,0,0,1,0,Dengue
+1,1,1,1,0,1,0,0,1,0,Bronchiolite
+0,0,0,1,0,1,0,0,1,1,Gastro-enterite
+1,0,1,0,1,0,0,0,1,0,Angine streptococcique
+1,0,0,1,1,1,0,0,1,0,Paludisme
+0,0,1,1,1,1,1,0,0,1,Grippe
+1,1,0,1,0,1,1,0,0,1,Pneumonie
+0,1,1,0,0,0,0,1,0,0,Rhume
+1,1,1,0,0,0,1,0,0,0,Allergie respiratoire
+1,0,1,1,1,1,1,0,0,0,Paludisme
+0,1,1,0,0,0,0,0,0,0,Otite
+0,0,1,0,1,0,0,0,0,1,Pharyngite virale
+0,0,0,1,1,1,0,0,1,0,Migraine
+0,0,0,1,1,0,0,0,1,0,Migraine
+1,1,1,0,1,0,0,0,1,0,Covid-19
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,0,1,1,0,0,0,0,0,0,Laryngite
+1,0,1,0,0,1,0,0,0,0,Angine streptococcique
+0,0,0,0,0,0,0,0,0,1,Intoxication alimentaire
+1,1,0,1,0,0,0,0,0,1,Bronchite
+0,0,0,0,0,1,0,0,1,1,Intoxication alimentaire
+1,0,0,0,0,0,0,0,0,1,Pharyngite virale
+1,1,0,1,0,0,1,0,0,0,Bronchiolite
+0,0,0,1,0,0,1,0,0,0,Asthme
+1,1,1,1,1,1,0,0,0,0,Grippe
+1,0,1,1,1,0,0,0,0,1,Angine streptococcique
+1,0,0,0,1,1,0,0,0,0,Dengue
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,1,1,Paludisme
+0,0,1,0,1,0,0,0,0,0,Sinusite
+1,0,1,1,1,1,0,1,0,0,Covid-19
+1,0,0,0,1,0,1,0,0,0,Bronchiolite
+1,0,1,1,1,1,0,0,0,0,Migraine
+1,0,1,1,0,0,0,0,0,0,Otite
+1,1,0,1,0,0,1,0,0,0,Pneumonie
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+0,1,0,1,1,1,1,0,0,0,Bronchiolite
+1,1,1,1,0,1,0,0,0,1,Covid-19
+0,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+1,1,1,1,0,1,0,0,1,0,Grippe
+1,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,1,1,1,0,0,0,0,1,0,Pneumonie
+1,0,0,0,0,0,0,0,0,1,Paludisme
+0,1,1,1,1,1,1,0,1,0,Grippe
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,1,1,1,1,0,1,1,0,0,Covid-19
+0,1,0,0,0,1,0,0,0,0,Bronchite
+1,1,1,1,1,1,0,0,0,0,Grippe
+0,0,0,1,1,0,0,0,1,0,Intoxication alimentaire
+0,0,0,0,0,1,1,0,0,0,Bronchite
+1,0,1,0,0,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,1,0,0,1,0,0,0,0,0,Migraine
+1,0,1,0,0,0,1,1,1,1,Covid-19
+1,1,1,1,1,1,1,1,0,0,Covid-19
+0,1,1,0,1,0,0,0,0,0,Otite
+0,0,0,1,1,0,0,0,1,0,Intoxication alimentaire
+0,0,0,1,0,1,1,0,0,0,Asthme
+1,0,1,0,1,1,0,0,1,0,Grippe
+0,0,0,0,1,0,0,0,0,1,Gastro-enterite
+1,1,0,0,1,0,0,0,1,0,Laryngite
+1,1,1,1,0,1,0,0,0,1,Grippe
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+0,1,0,0,1,0,0,0,1,1,Gastro-enterite
+0,0,0,1,1,0,0,0,1,0,Migraine
+1,1,0,0,1,1,0,0,0,0,Grippe
+1,1,0,0,0,0,0,0,0,0,Bronchiolite
+1,0,0,1,0,0,1,0,1,1,Paludisme
+0,0,0,0,1,1,0,0,1,0,Sinusite
+0,0,1,0,0,1,0,0,0,0,Pharyngite virale
+0,0,0,0,0,0,0,0,0,1,Gastro-enterite
+1,0,0,1,1,1,0,0,1,0,Paludisme
+0,1,0,1,0,0,0,0,0,0,Allergie respiratoire
+1,1,0,0,1,1,1,0,0,1,Bronchite
+1,1,0,0,0,0,1,0,0,0,Asthme
+0,0,0,0,1,0,0,1,0,0,Sinusite
+1,1,0,1,1,0,1,0,0,0,Pneumonie
+1,1,0,1,0,1,1,0,0,0,Grippe
+0,0,0,0,1,0,1,0,0,1,Asthme
+1,0,1,1,1,0,0,0,0,0,Covid-19
+1,1,0,0,1,0,1,0,0,1,Asthme
+1,1,0,0,1,0,0,0,1,1,Migraine
+0,0,1,0,0,1,0,0,0,0,Laryngite
+1,1,0,1,1,1,1,0,0,1,Grippe
+0,0,0,0,1,0,0,0,0,0,Otite
+0,1,1,1,0,0,0,0,0,0,Rhume
+1,1,1,1,1,1,0,1,0,0,Covid-19
+1,0,0,1,1,1,0,0,1,1,Pneumonie
+1,1,1,1,0,0,0,0,0,0,Covid-19
+1,0,1,1,1,1,1,0,0,0,Angine streptococcique
+1,0,0,1,1,1,1,0,0,0,Grippe
+0,0,0,0,1,0,0,0,1,0,Migraine
+1,1,1,0,0,0,0,0,0,0,Bronchite
+0,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+0,1,1,1,1,1,0,0,1,0,Rhume
+1,0,0,1,0,0,1,0,1,0,Pneumonie
+0,0,1,1,0,0,0,0,1,0,Pharyngite virale
+0,1,1,0,1,0,0,1,0,0,Covid-19
+1,0,0,1,1,1,0,0,1,1,Gastro-enterite
+1,1,1,1,0,1,1,0,0,0,Bronchiolite
+1,0,1,1,1,0,1,0,0,0,Sinusite
+1,0,1,1,1,1,0,0,1,0,Dengue
+1,1,1,0,0,0,1,0,0,0,Rhume
+1,0,1,1,0,0,0,0,1,0,Pharyngite virale
+0,0,0,0,1,0,0,1,0,0,Sinusite
+1,0,0,1,1,0,0,0,1,1,Gastro-enterite
+1,0,1,0,1,1,1,0,0,0,Angine streptococcique
+1,0,1,1,1,0,0,0,1,1,Angine streptococcique
+1,0,0,1,1,1,0,0,1,0,Paludisme
+1,1,1,1,1,0,1,0,0,0,Bronchiolite
+0,1,1,0,0,1,0,0,0,0,Allergie respiratoire
+1,0,0,1,1,0,1,0,0,1,Paludisme
+0,0,0,0,0,0,1,0,0,0,Asthme
+1,0,1,0,1,1,0,0,0,0,Grippe
+1,1,0,1,0,1,1,1,1,0,Pneumonie
+1,1,1,0,0,1,0,0,0,0,Grippe
+0,0,0,0,0,0,0,0,1,1,Gastro-enterite
+0,1,0,0,0,1,1,0,0,0,Bronchiolite
+1,1,0,1,1,1,1,0,0,0,Covid-19
+0,0,0,1,0,0,0,0,0,0,Allergie respiratoire
+1,1,1,1,1,1,0,1,0,0,Covid-19
+0,1,1,0,1,0,0,0,0,0,Asthme
+1,0,1,1,0,0,0,0,0,0,Pharyngite virale
+0,0,0,1,1,0,0,0,1,1,Gastro-enterite
+1,0,0,1,0,1,0,0,0,0,Otite
+1,0,1,1,0,0,0,1,0,1,Pharyngite virale
+0,0,1,1,1,0,0,0,1,0,Grippe
+1,0,0,1,1,0,0,0,1,1,Gastro-enterite
+0,1,0,1,0,1,0,0,0,0,Bronchiolite
+0,1,1,1,0,0,0,0,0,0,Rhume
+0,1,1,1,1,1,0,0,0,1,Sinusite
+0,0,1,1,1,1,1,0,0,0,Angine streptococcique
+0,0,0,1,1,1,0,0,1,0,Pneumonie
+0,0,1,0,0,0,0,0,0,0,Sinusite
+1,1,1,0,0,1,0,1,1,0,Covid-19
+1,1,1,0,1,0,0,0,0,0,Rhume
+1,0,0,0,0,0,0,0,1,1,Gastro-enterite
+1,1,0,0,0,1,1,0,1,0,Covid-19
+1,1,0,1,0,1,1,0,0,0,Pneumonie
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,0,0,0,1,0,0,0,0,Otite
+1,1,1,1,0,1,0,0,0,0,Angine streptococcique
+1,0,0,0,1,1,0,0,1,0,Dengue
+1,0,0,0,0,0,0,0,1,1,Gastro-enterite
+0,1,1,0,1,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,1,0,Dengue
+1,0,0,0,0,1,0,0,0,0,Otite
+0,0,0,1,0,0,1,0,0,0,Allergie respiratoire
+1,1,1,0,1,1,0,1,0,1,Covid-19
+1,0,0,1,1,1,0,0,0,0,Paludisme
+0,0,1,1,0,0,0,1,1,1,Gastro-enterite
+1,0,1,0,1,0,0,0,0,0,Laryngite
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,0,0,1,1,0,1,0,0,1,Pneumonie
+1,1,0,1,0,1,1,0,0,0,Bronchite
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+0,1,0,1,1,1,0,0,0,0,Paludisme
+0,1,0,1,0,0,0,1,0,0,Rhume
+1,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+1,1,0,1,1,0,1,0,0,0,Covid-19
+1,1,1,1,0,0,0,1,1,0,Angine streptococcique
+1,1,0,1,0,0,1,0,0,0,Pneumonie
+1,0,0,0,1,0,0,0,0,0,Pharyngite virale
+1,1,1,1,1,0,0,1,0,0,Covid-19
+1,1,0,1,1,1,0,0,1,1,Dengue
+1,1,1,0,1,0,0,0,0,0,Laryngite
+1,1,0,1,1,0,1,0,1,0,Pneumonie
+0,1,0,0,1,1,0,0,1,1,Gastro-enterite
+1,1,1,1,0,1,1,0,0,0,Pneumonie
+0,0,1,0,1,1,0,0,1,0,Migraine
+1,0,1,0,0,0,0,0,0,0,Angine streptococcique
+1,0,1,0,0,0,0,0,0,0,Otite
+1,1,0,1,0,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,0,1,Paludisme
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,1,1,1,1,0,0,0,1,0,Angine streptococcique
+0,0,1,0,1,1,0,0,0,0,Angine streptococcique
+1,0,0,0,1,1,0,0,0,0,Otite
+0,1,0,0,0,0,0,0,0,0,Allergie respiratoire
+1,1,0,1,0,0,1,1,0,0,Bronchite
+0,0,1,1,0,0,0,0,0,0,Otite
+0,1,1,1,1,0,1,0,0,0,Laryngite
+0,0,0,0,1,0,0,0,1,0,Allergie respiratoire
+0,0,1,0,1,0,0,0,0,0,Rhume
+0,1,0,1,1,0,1,0,0,0,Covid-19
+1,1,1,1,1,1,1,0,0,0,Grippe
+1,0,0,0,0,0,0,0,0,0,Pharyngite virale
+0,0,0,1,0,0,0,0,0,0,Migraine
+0,1,1,1,0,0,0,0,0,0,Allergie respiratoire
+1,0,1,1,0,1,0,0,0,0,Paludisme
+0,0,0,1,0,1,0,0,1,0,Intoxication alimentaire
+1,0,0,1,1,0,0,0,0,1,Gastro-enterite
+0,1,0,0,0,0,0,0,1,1,Gastro-enterite
+0,0,0,0,1,0,1,0,0,1,Asthme
+0,1,1,0,1,0,0,0,0,0,Laryngite
+1,0,0,0,1,1,0,0,1,0,Migraine
+1,1,1,1,0,0,1,1,0,0,Covid-19
+0,1,0,1,1,0,1,0,0,0,Pneumonie
+0,1,0,1,1,0,0,1,0,0,Rhume
+0,0,1,1,1,0,0,0,0,1,Sinusite
+1,1,0,1,1,1,0,0,0,0,Covid-19
+1,1,0,0,1,0,0,0,0,0,Otite
+1,1,1,1,1,0,1,1,0,0,Covid-19
+0,1,0,0,0,0,1,1,0,0,Asthme
+0,0,1,0,1,0,0,1,1,0,Sinusite
+1,0,1,1,0,0,0,0,1,0,Angine streptococcique
+0,0,0,1,0,0,0,0,1,0,Bronchite
+1,0,0,0,1,1,0,0,1,0,Bronchiolite
+1,0,0,1,1,0,1,0,1,1,Gastro-enterite
+1,1,0,1,0,1,0,0,0,1,Grippe
+0,0,0,1,1,0,0,1,1,0,Migraine
+0,0,0,1,0,0,0,0,0,0,Paludisme
+0,0,0,0,1,0,1,0,0,1,Asthme
+1,1,0,1,1,1,1,0,0,0,Pneumonie
+0,0,1,0,1,0,1,0,0,0,Allergie respiratoire
+1,0,1,1,0,0,1,0,0,0,Grippe
+1,0,1,1,0,0,0,0,0,0,Pharyngite virale
+0,0,0,0,1,0,0,0,0,0,Otite
+0,1,1,0,1,0,1,0,0,0,Pneumonie
+1,1,1,1,1,1,1,0,0,0,Covid-19
+0,0,0,1,1,1,1,0,0,0,Asthme
+0,1,1,1,1,1,0,0,0,1,Grippe
+0,1,0,1,0,1,0,0,0,0,Laryngite
+0,1,1,0,0,0,1,1,0,1,Asthme
+1,1,1,1,0,0,1,0,0,0,Angine streptococcique
+0,1,0,1,0,1,1,0,0,1,Bronchite
+0,1,1,1,0,0,0,0,0,0,Otite
+1,0,0,1,1,0,0,0,1,0,Migraine
+1,1,0,1,0,1,0,0,0,0,Pneumonie
+0,1,1,0,1,0,0,0,0,0,Allergie respiratoire
+0,0,0,1,0,1,0,0,1,0,Intoxication alimentaire
+1,0,1,1,1,0,0,0,0,0,Sinusite
+0,1,1,1,0,0,0,0,1,0,Bronchite
+0,0,1,1,1,0,0,0,1,1,Intoxication alimentaire
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,0,1,1,1,1,0,0,0,0,Laryngite
+1,0,1,0,1,0,0,0,0,0,Allergie respiratoire
+1,0,1,0,1,0,0,0,0,0,Pharyngite virale
+0,0,1,0,0,0,0,0,0,0,Allergie respiratoire
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,0,0,0,1,1,0,0,0,0,Migraine
+0,1,0,1,0,0,0,0,0,0,Rhume
+1,1,1,0,0,0,0,0,0,0,Pharyngite virale
+0,0,0,1,1,1,0,0,0,0,Dengue
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,0,1,1,0,1,0,0,0,0,Pharyngite virale
+0,1,1,0,1,1,0,0,0,0,Pharyngite virale
+1,0,0,1,1,1,0,0,1,0,Otite
+1,1,0,1,0,1,0,0,0,0,Grippe
+1,0,0,0,1,1,0,0,0,0,Dengue
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,1,0,0,1,0,1,1,0,0,Covid-19
+1,1,0,1,1,1,0,0,1,1,Covid-19
+1,1,1,0,0,0,0,0,0,0,Rhume
+0,0,0,1,0,1,0,0,1,1,Gastro-enterite
+0,1,0,0,1,1,1,0,0,0,Asthme
+1,1,1,1,0,0,1,1,0,0,Covid-19
+1,1,1,0,0,0,1,0,0,0,Bronchite
+0,0,0,1,0,1,1,1,1,1,Intoxication alimentaire
+1,1,0,1,0,0,0,0,0,0,Bronchite
+0,1,0,1,0,0,0,0,0,0,Bronchite
+1,0,0,0,1,1,1,0,1,0,Dengue
+0,1,1,0,1,0,1,0,0,0,Bronchite
+1,1,0,1,0,1,0,1,0,1,Covid-19
+1,1,0,1,0,1,1,1,0,0,Covid-19
+1,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+1,0,1,1,1,0,0,0,0,0,Otite
+0,0,0,0,0,1,0,0,0,0,Migraine
+0,1,0,1,0,0,0,0,0,0,Rhume
+0,1,0,1,1,0,1,0,0,0,Bronchite
+1,0,0,0,1,1,0,0,0,0,Paludisme
+0,1,1,0,0,0,0,0,1,1,Rhume
+1,1,0,0,0,1,1,0,0,0,Grippe
+0,0,0,0,1,1,0,0,1,1,Migraine
+1,1,0,0,0,0,1,0,0,0,Bronchiolite
+0,1,1,1,0,1,0,0,0,0,Laryngite
+1,1,0,0,0,0,0,0,0,0,Rhume
+1,1,1,0,1,0,0,0,0,0,Sinusite
+0,1,1,1,0,0,1,0,0,0,Allergie respiratoire
+0,1,1,0,1,0,1,0,0,0,Rhume
+1,0,0,1,1,1,0,0,1,0,Covid-19
+1,1,1,1,0,1,1,0,1,0,Pneumonie
+1,0,0,1,1,1,0,0,1,1,Dengue
+1,0,0,1,0,0,1,0,0,0,Pneumonie
+1,0,1,1,0,0,1,0,0,0,Angine streptococcique
+0,1,1,1,0,0,0,0,1,0,Rhume
+0,1,1,0,0,0,1,0,0,0,Bronchite
+1,0,1,1,0,0,0,0,0,0,Pharyngite virale
+0,1,0,1,1,1,1,0,0,0,Asthme
+0,1,0,0,1,0,0,0,0,0,Sinusite
+1,0,1,1,1,0,0,0,0,1,Rhume
+1,1,0,1,0,0,1,0,1,0,Pneumonie
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,0,1,0,0,0,0,0,0,0,Otite
+1,0,1,0,0,0,1,0,0,0,Pharyngite virale
+1,0,0,1,0,1,0,1,0,0,Covid-19
+1,0,0,1,1,1,1,0,1,0,Dengue
+1,1,0,0,0,0,0,0,0,0,Covid-19
+1,1,1,1,0,1,0,0,0,0,Pharyngite virale
+1,1,0,1,1,1,1,0,0,0,Pneumonie
+0,1,1,1,1,0,0,0,0,0,Allergie respiratoire
+0,1,0,0,1,0,0,0,0,0,Rhume
+1,0,1,1,0,1,0,0,0,0,Otite
+0,0,0,1,0,0,1,0,0,0,Bronchite
+1,0,1,1,0,0,1,0,0,0,Pharyngite virale
+1,0,0,1,0,0,0,0,0,0,Otite
+1,1,0,1,0,0,1,1,0,0,Covid-19
+1,0,0,1,1,1,0,0,1,0,Paludisme
+1,1,0,0,0,1,0,0,1,1,Gastro-enterite
+1,0,1,1,1,1,0,1,0,0,Otite
+1,1,1,1,1,1,0,0,0,0,Grippe
+1,1,1,1,0,1,0,1,0,0,Covid-19
+0,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,0,0,1,1,1,0,0,1,0,Paludisme
+0,1,0,0,0,0,1,0,0,1,Asthme
+0,1,1,1,1,0,0,0,1,0,Pharyngite virale
+0,0,1,0,1,0,0,0,0,0,Otite
+1,1,1,1,1,0,1,1,0,0,Covid-19
+1,0,0,1,0,0,1,0,1,1,Gastro-enterite
+0,1,0,1,0,1,1,1,0,0,Pneumonie
+1,0,0,1,0,1,0,0,1,0,Angine streptococcique
+1,0,0,1,1,1,0,0,1,1,Dengue
+1,1,0,1,0,0,0,0,0,0,Rhume
+0,1,0,1,1,0,1,0,1,0,Bronchiolite
+0,1,1,1,1,1,1,0,0,1,Grippe
+1,0,0,0,0,0,0,0,0,0,Otite
+0,1,0,1,0,1,1,0,0,0,Asthme
+1,1,0,1,1,0,1,0,1,0,Pneumonie
+1,1,0,0,0,0,1,0,0,1,Bronchite
+1,1,0,0,1,0,0,0,0,0,Sinusite
+1,0,0,1,1,1,0,0,0,0,Paludisme
+1,0,1,1,0,1,0,0,0,0,Laryngite
+0,1,1,1,0,0,1,0,1,0,Bronchiolite
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,1,0,0,0,1,0,0,0,Asthme
+0,0,0,1,0,0,0,0,0,0,Rhume
+1,0,1,1,1,0,0,0,0,0,Otite
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,0,0,1,1,0,0,0,1,0,Migraine
+0,1,0,1,0,1,0,1,1,0,Allergie respiratoire
+1,1,0,1,1,1,0,0,1,0,Grippe
+0,1,1,1,1,1,0,0,1,0,Migraine
+1,0,1,1,0,0,1,0,0,0,Grippe
+0,1,1,0,1,1,0,0,0,0,Rhume
+0,0,1,0,1,1,1,0,0,0,Sinusite
+0,1,1,1,0,0,1,0,0,1,Rhume
+0,1,1,1,1,1,0,0,0,0,Laryngite
+1,0,0,1,0,1,0,0,1,1,Dengue
+1,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+0,1,1,0,1,0,0,0,0,0,Rhume
+1,0,0,1,1,0,0,0,0,1,Intoxication alimentaire
+1,0,0,1,1,1,0,0,0,0,Dengue
+1,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,0,1,0,1,1,0,0,0,0,Laryngite
+0,0,0,1,0,0,1,0,0,0,Asthme
+0,0,0,0,0,1,0,0,1,0,Migraine
+0,1,1,0,0,1,0,0,0,1,Laryngite
+0,0,1,1,1,1,0,1,0,1,Sinusite
+0,0,0,1,1,1,0,0,0,0,Dengue
+0,1,1,1,1,0,0,0,0,0,Grippe
+1,1,0,0,0,0,1,0,0,0,Bronchite
+0,0,0,1,1,0,1,0,0,1,Asthme
+0,1,1,1,1,0,0,0,0,0,Bronchite
+1,0,0,0,1,1,0,0,1,0,Dengue
+0,1,0,1,1,0,1,1,0,0,Covid-19
+0,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,1,0,1,0,0,0,0,0,1,Bronchite
+1,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+1,1,0,1,1,1,1,0,0,0,Pneumonie
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,1,1,1,0,1,1,0,1,0,Grippe
+1,1,0,0,0,1,1,1,1,0,Covid-19
+1,0,1,0,0,1,0,0,0,0,Bronchite
+0,1,1,1,0,0,1,0,1,0,Bronchiolite
+0,1,0,0,1,0,0,0,0,0,Rhume
+1,1,1,1,1,1,0,0,1,0,Grippe
+1,0,0,0,1,0,0,0,1,1,Gastro-enterite
+0,1,0,0,1,0,1,0,0,0,Allergie respiratoire
+0,0,0,1,1,1,0,0,0,1,Dengue
+1,0,0,0,0,0,0,0,1,0,Gastro-enterite
+1,1,0,1,1,1,1,0,0,0,Bronchite
+0,1,1,0,0,0,0,0,0,0,Rhume
+1,0,0,1,1,0,0,0,1,1,Gastro-enterite
+1,1,0,1,1,1,0,0,0,0,Dengue
+1,1,0,1,1,1,0,0,0,0,Grippe
+0,0,1,0,0,0,0,0,0,1,Intoxication alimentaire
+0,0,0,1,1,0,0,0,0,0,Migraine
+1,0,1,1,1,1,0,0,0,0,Dengue
+1,0,0,1,1,1,0,0,0,0,Paludisme
+1,1,0,1,1,1,0,0,1,0,Paludisme
+1,0,0,1,1,1,0,0,0,1,Dengue
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,1,0,1,1,1,1,0,1,1,Pneumonie
+1,1,1,1,1,1,0,1,1,0,Covid-19
+1,0,0,1,1,0,0,0,0,0,Gastro-enterite
+0,0,1,0,0,0,0,0,0,0,Rhume
+0,1,0,1,0,0,0,0,0,0,Bronchiolite
+0,0,0,0,1,1,0,0,1,1,Intoxication alimentaire
+1,0,0,1,1,0,0,0,0,0,Migraine
+0,0,1,1,0,0,0,0,0,0,Allergie respiratoire
+1,0,0,1,1,0,1,0,0,0,Bronchiolite
+0,0,0,1,0,1,0,0,0,1,Migraine
+0,1,1,1,1,1,1,0,0,0,Grippe
+0,1,0,0,0,0,1,0,0,0,Rhume
+1,1,1,0,0,1,1,0,0,0,Grippe
+0,0,1,1,1,0,0,1,0,0,Sinusite
+1,1,0,1,1,0,1,0,0,0,Pneumonie
+1,0,0,1,0,0,0,0,0,0,Paludisme
+0,1,0,0,1,0,0,0,0,0,Sinusite
+0,1,1,1,0,1,0,0,0,1,Grippe
+1,1,1,1,0,0,0,0,0,0,Laryngite
+0,1,1,1,1,0,0,0,0,0,Sinusite
+1,0,0,1,1,1,0,0,1,0,Paludisme
+1,1,1,1,1,1,1,0,0,0,Bronchiolite
+1,1,0,1,1,1,0,1,0,0,Grippe
+0,0,1,1,0,1,0,0,0,0,Pharyngite virale
+1,1,1,1,1,0,0,0,0,0,Grippe
+1,1,0,1,0,1,1,0,0,0,Pneumonie
+0,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+1,0,0,1,1,0,0,0,1,1,Dengue
+1,0,1,1,0,1,0,0,1,1,Angine streptococcique
+0,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,1,1,0,0,0,1,0,0,0,Bronchite
+0,1,0,0,0,0,1,0,0,1,Asthme
+0,0,0,1,0,1,1,0,0,0,Migraine
+1,1,1,0,1,0,0,0,0,0,Rhume
+1,1,1,1,0,1,0,0,0,0,Pharyngite virale
+1,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,1,0,1,0,1,1,0,1,0,Bronchite
+1,1,0,1,0,1,1,0,0,0,Pneumonie
+1,0,1,0,0,0,0,0,0,0,Pharyngite virale
+1,0,1,0,1,0,0,1,0,0,Sinusite
+1,0,1,1,1,0,1,0,0,0,Sinusite
+0,1,1,1,0,0,0,0,0,0,Laryngite
+0,1,0,1,1,0,1,0,0,1,Covid-19
+0,1,0,0,1,0,1,1,1,0,Sinusite
+1,0,0,1,1,1,0,0,1,0,Paludisme
+0,1,0,1,0,1,1,0,0,0,Asthme
+1,1,1,1,0,1,0,1,0,0,Grippe
+1,1,0,1,0,0,1,0,0,0,Bronchite
+1,0,0,1,1,0,0,0,0,0,Paludisme
+1,0,0,0,1,0,1,0,0,0,Pneumonie
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,1,0,1,0,0,0,0,1,0,Intoxication alimentaire
+1,0,0,1,1,1,1,0,1,0,Paludisme
+0,0,1,0,0,0,1,0,0,0,Covid-19
+0,0,0,0,1,0,0,0,1,0,Migraine
+1,0,0,0,0,0,0,0,1,1,Paludisme
+1,0,1,1,0,1,0,0,0,0,Angine streptococcique
+0,1,1,0,1,0,0,0,0,0,Rhume
+1,0,1,0,0,1,0,0,1,0,Pharyngite virale
+0,1,1,1,0,1,0,0,1,0,Rhume
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,1,0,1,0,0,1,0,1,1,Gastro-enterite
+0,1,0,1,1,1,0,0,0,0,Laryngite
+0,1,0,1,1,0,0,0,1,0,Covid-19
+1,0,0,1,1,1,1,0,1,1,Paludisme
+1,0,0,1,0,0,1,0,0,0,Bronchiolite
+0,1,0,1,1,0,0,0,0,0,Bronchite
+0,1,1,0,1,0,1,0,1,0,Rhume
+1,0,0,1,0,1,0,0,0,1,Paludisme
+1,1,0,1,1,1,0,0,0,1,Dengue
+0,1,1,1,0,1,0,0,0,0,Bronchite
+1,0,0,1,1,0,1,0,0,1,Paludisme
+1,0,0,1,0,0,0,0,0,1,Paludisme
+1,0,0,1,0,0,0,0,0,0,Laryngite
+1,0,0,1,1,1,1,0,0,1,Dengue
+0,0,0,0,1,0,0,0,0,0,Migraine
+1,0,0,0,1,1,1,0,0,0,Grippe
+0,0,0,0,1,0,0,0,0,0,Migraine
+0,0,0,0,0,0,0,1,0,0,Allergie respiratoire
+0,1,0,0,1,1,0,0,0,0,Sinusite
+1,0,1,1,1,1,1,0,0,0,Sinusite
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,0,0,1,0,0,0,0,0,Migraine
+0,1,1,1,1,0,0,0,0,1,Rhume
+1,1,1,0,0,0,0,1,0,0,Sinusite
+1,1,0,1,1,1,1,1,0,0,Covid-19
+0,0,1,1,1,1,0,0,1,1,Dengue
+1,1,0,1,1,0,0,0,1,1,Intoxication alimentaire
+1,1,1,1,1,1,1,0,1,0,Pneumonie
+0,0,0,0,0,0,1,0,0,0,Asthme
+1,1,0,1,1,1,0,0,1,1,Dengue
+1,0,0,1,1,0,0,0,1,1,Gastro-enterite
+0,1,1,0,1,0,0,0,0,0,Pharyngite virale
+1,0,0,1,1,1,0,0,0,0,Paludisme
+0,0,1,1,1,0,0,0,1,1,Gastro-enterite
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+0,1,0,0,1,0,1,0,1,0,Gastro-enterite
+0,0,0,1,1,1,0,0,1,1,Intoxication alimentaire
+0,1,0,1,0,0,1,0,0,1,Asthme
+1,1,1,1,0,1,0,0,0,0,Grippe
+0,0,1,1,1,0,1,0,0,0,Grippe
+1,1,1,0,1,0,1,0,1,0,Bronchite
+1,1,1,0,1,1,1,0,1,0,Grippe
+0,1,1,0,1,1,0,0,0,0,Laryngite
+0,0,0,1,1,1,0,0,1,1,Gastro-enterite
+0,1,1,1,1,0,1,0,0,0,Pneumonie
+1,1,1,0,1,0,1,1,0,0,Covid-19
+1,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,0,0,1,0,1,0,0,0,0,Grippe
+0,1,1,0,1,0,0,0,0,0,Allergie respiratoire
+0,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+1,1,0,1,0,0,1,1,0,0,Covid-19
+1,1,1,1,1,1,0,0,1,0,Grippe
+0,0,0,1,0,1,0,0,0,0,Otite
+0,1,1,0,1,0,0,1,0,0,Sinusite
+1,1,1,1,1,0,1,1,0,0,Covid-19
+1,1,0,0,1,1,1,1,0,0,Covid-19
+0,0,1,0,1,1,0,0,0,0,Angine streptococcique
+0,1,0,0,0,0,1,0,0,1,Asthme
+1,1,0,1,0,1,1,0,1,1,Pneumonie
+0,0,0,1,1,0,1,0,1,1,Gastro-enterite
+0,1,0,1,1,1,0,0,0,0,Asthme
+1,1,1,1,1,0,0,1,0,0,Covid-19
+1,1,1,1,1,0,0,0,0,0,Grippe
+0,1,0,1,1,0,0,0,0,0,Migraine
+0,0,0,0,1,0,0,0,1,0,Migraine
+0,0,0,1,0,0,0,0,0,1,Sinusite
+0,1,0,0,0,1,0,0,0,0,Allergie respiratoire
+1,1,0,1,0,1,1,0,0,0,Grippe
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+0,1,0,1,0,1,0,0,1,1,Gastro-enterite
+0,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+1,0,0,1,0,0,0,0,1,1,Gastro-enterite
+0,1,0,1,1,0,0,1,0,0,Grippe
+1,1,0,1,0,0,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,0,1,0,0,0,Bronchiolite
+1,1,1,0,1,1,1,1,0,0,Covid-19
+0,0,1,0,0,0,1,0,0,0,Allergie respiratoire
+1,1,0,1,1,1,1,0,1,0,Pneumonie
+1,1,1,0,1,1,0,0,0,0,Grippe
+1,1,0,0,0,0,1,0,0,0,Bronchiolite
+0,0,0,0,1,0,0,0,0,0,Migraine
+0,0,0,1,1,0,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,0,1,0,0,0,Bronchiolite
+0,0,0,1,1,1,1,0,1,0,Migraine
+0,0,0,0,1,1,0,0,0,0,Asthme
+0,0,0,0,0,0,1,0,0,0,Asthme
+1,0,1,1,0,0,0,1,0,0,Covid-19
+1,0,0,1,1,1,1,1,0,0,Pneumonie
+1,0,0,0,1,0,1,0,1,0,Migraine
+1,0,0,1,1,1,0,0,1,0,Paludisme
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,1,0,0,0,0,1,0,0,0,Allergie respiratoire
+1,1,1,1,1,1,0,1,0,0,Rhume
+1,0,1,1,1,0,0,0,0,0,Sinusite
+1,1,1,1,1,0,1,1,0,0,Covid-19
+0,0,1,0,1,0,0,0,0,0,Angine streptococcique
+0,1,1,0,0,0,0,1,0,0,Rhume
+0,0,0,1,0,0,0,0,1,0,Intoxication alimentaire
+0,0,1,1,1,0,1,1,0,0,Sinusite
+1,1,1,1,0,0,1,1,1,0,Angine streptococcique
+1,0,0,1,1,1,0,0,0,0,Paludisme
+1,1,1,1,0,1,1,0,0,1,Pneumonie
+0,1,1,1,1,1,1,0,1,0,Pharyngite virale
+1,1,0,1,1,1,1,1,1,0,Covid-19
+1,1,0,1,0,1,1,0,0,0,Covid-19
+1,1,1,1,1,0,0,1,1,0,Covid-19
+0,1,1,1,1,0,0,0,0,0,Pharyngite virale
+0,0,1,0,0,0,1,0,0,0,Allergie respiratoire
+1,0,0,0,1,0,0,0,0,1,Paludisme
+0,0,0,1,1,1,1,0,1,1,Gastro-enterite
+1,0,0,0,1,0,0,0,1,1,Gastro-enterite
+1,1,1,1,1,0,1,0,0,1,Covid-19
+0,0,0,1,1,0,0,0,0,1,Gastro-enterite
+0,1,1,0,1,1,0,0,0,0,Laryngite
+0,1,1,1,1,1,1,0,0,0,Pharyngite virale
+0,1,1,0,0,0,0,0,0,1,Rhume
+0,1,0,1,1,0,1,0,0,0,Bronchiolite
+0,0,0,1,0,0,0,0,1,0,Gastro-enterite
+0,1,0,0,0,0,1,0,0,0,Pharyngite virale
+0,0,1,0,1,0,0,0,0,0,Laryngite
+0,1,1,0,1,0,1,0,0,0,Bronchiolite
+0,0,1,0,0,0,0,0,0,0,Allergie respiratoire
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,0,0,0,1,1,0,0,0,0,Dengue
+1,1,1,1,1,1,0,0,0,0,Grippe
+0,0,0,0,1,1,0,0,1,1,Intoxication alimentaire
+1,1,1,0,1,0,0,1,0,1,Covid-19
+0,0,0,0,1,0,0,0,0,0,Sinusite
+1,1,0,0,0,0,0,0,0,0,Rhume
+1,0,0,1,0,1,0,0,0,0,Dengue
+1,1,1,1,0,1,1,0,0,0,Bronchite
+0,1,1,0,0,0,1,0,0,0,Bronchite
+0,0,0,1,0,0,0,0,0,0,Angine streptococcique
+1,0,1,1,0,1,1,0,1,0,Pharyngite virale
+0,1,0,1,1,0,1,0,1,0,Intoxication alimentaire
+1,0,1,1,1,0,0,0,0,0,Otite
+0,0,1,1,0,0,0,0,0,1,Pharyngite virale
+1,1,0,1,1,1,0,0,1,0,Grippe
+1,1,1,0,0,0,0,0,0,0,Pharyngite virale
+0,1,1,0,0,0,0,0,0,0,Sinusite
+0,0,1,1,0,0,1,0,0,0,Bronchite
+0,1,1,0,1,0,0,0,0,0,Allergie respiratoire
+0,0,0,1,1,0,0,0,1,1,Gastro-enterite
+0,1,1,0,0,0,1,0,0,0,Asthme
+1,1,1,1,0,1,0,1,1,0,Grippe
+1,0,0,1,1,1,0,0,1,0,Dengue
+1,1,0,0,1,0,0,0,0,0,Sinusite
+1,0,1,1,0,1,0,0,0,0,Pharyngite virale
+0,0,0,1,1,1,0,0,1,1,Intoxication alimentaire
+1,1,0,0,1,1,0,0,0,0,Bronchite
+1,1,1,0,0,1,1,1,0,0,Covid-19
+1,0,0,1,1,0,0,0,1,1,Sinusite
+1,1,0,0,1,0,1,0,0,0,Bronchiolite
+1,0,0,1,1,0,0,0,1,1,Gastro-enterite
+0,0,1,0,1,1,0,0,0,0,Pharyngite virale
+0,0,1,0,0,1,0,0,0,0,Rhume
+0,1,1,1,0,0,0,0,0,0,Laryngite
+0,0,1,1,0,0,0,0,0,1,Angine streptococcique
+1,1,0,1,0,1,0,0,1,1,Grippe
+0,0,0,1,1,0,1,0,1,0,Bronchite
+1,0,0,1,0,1,0,0,0,0,Grippe
+0,1,1,0,1,0,0,0,0,0,Laryngite
+1,0,0,0,1,1,0,0,1,1,Dengue
+1,0,1,0,0,0,1,0,0,1,Pneumonie
+0,1,1,1,0,0,1,0,0,0,Bronchite
+0,1,0,1,1,0,1,0,0,0,Grippe
+1,0,0,0,0,0,0,1,0,1,Gastro-enterite
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,1,0,1,0,0,0,0,0,0,Allergie respiratoire
+1,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+1,1,0,0,0,0,1,0,0,0,Pneumonie
+1,0,1,0,0,1,0,0,0,0,Angine streptococcique
+1,0,1,0,0,1,1,0,0,0,Angine streptococcique
+1,0,0,0,0,0,0,0,0,1,Otite
+1,1,1,1,1,1,0,0,1,1,Grippe
+0,0,0,1,0,0,0,0,0,0,Laryngite
+0,0,0,1,0,0,0,0,0,0,Sinusite
+1,1,0,0,1,1,0,0,0,1,Grippe
+1,0,0,0,1,1,0,1,1,1,Intoxication alimentaire
+1,0,1,0,0,1,1,0,0,0,Pharyngite virale
+1,1,1,1,0,0,0,0,0,0,Angine streptococcique
+0,0,0,1,1,1,0,0,0,0,Sinusite
+0,0,0,0,0,1,0,0,1,0,Migraine
+0,0,0,1,0,0,0,0,0,1,Gastro-enterite
+0,1,1,0,0,0,0,1,0,0,Rhume
+1,0,0,0,1,0,0,0,1,1,Intoxication alimentaire
+0,1,0,0,0,1,1,0,0,0,Bronchiolite
+0,0,1,0,1,0,1,0,0,0,Rhume
+0,1,1,1,0,0,0,0,0,0,Laryngite
+1,0,0,0,1,0,1,1,0,0,Sinusite
+0,0,0,1,1,1,0,0,0,0,Pharyngite virale
+0,1,1,1,1,1,1,0,0,0,Pneumonie
+0,0,0,0,1,0,0,0,0,0,Migraine
+1,0,0,1,1,0,0,0,1,1,Gastro-enterite
+0,1,0,0,0,0,0,1,0,0,Bronchite
+0,0,0,1,1,0,0,0,1,1,Gastro-enterite
+1,1,0,1,1,1,1,1,0,0,Covid-19
+0,0,1,0,1,0,0,0,0,0,Pharyngite virale
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,0,0,0,1,0,0,0,1,1,Gastro-enterite
+1,0,1,0,1,0,0,0,0,0,Allergie respiratoire
+1,1,1,1,1,1,0,0,0,0,Bronchiolite
+1,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+0,1,1,1,0,0,0,0,0,0,Pharyngite virale
+1,1,1,1,1,1,1,0,0,0,Grippe
+0,1,1,1,1,0,1,0,0,0,Rhume
+1,0,0,0,1,0,0,0,0,0,Dengue
+0,0,0,0,1,0,0,0,0,0,Sinusite
+0,0,1,0,1,0,0,0,1,0,Sinusite
+0,0,1,1,0,0,0,0,0,0,Pharyngite virale
+0,0,0,1,1,1,0,0,0,0,Otite
+0,1,0,0,0,0,1,0,0,0,Asthme
+0,0,1,1,1,0,0,0,0,0,Angine streptococcique
+0,0,1,1,1,0,0,0,1,0,Migraine
+0,1,1,1,0,0,1,0,0,0,Laryngite
+1,0,0,1,1,0,0,0,0,0,Pharyngite virale
+1,1,1,1,0,1,0,0,1,0,Rhume
+1,0,0,1,0,1,1,0,1,0,Pneumonie
+0,0,0,0,1,0,0,0,0,0,Migraine
+0,1,0,0,0,0,1,0,0,0,Allergie respiratoire
+1,1,0,1,1,1,1,0,0,1,Pneumonie
+1,1,0,0,0,1,0,0,0,0,Otite
+0,1,1,1,0,1,0,0,1,0,Bronchite
+0,0,0,1,1,1,0,0,1,1,Gastro-enterite
+1,0,0,1,0,0,0,0,0,0,Otite
+0,1,0,0,1,0,0,0,0,0,Rhume
+1,1,1,1,1,1,0,0,0,1,Grippe
+0,1,0,0,1,0,0,0,0,1,Otite
+0,1,0,1,1,1,0,0,0,1,Gastro-enterite
+0,0,0,1,0,1,0,0,0,0,Otite
+1,1,1,1,0,0,0,0,0,0,Pharyngite virale
+0,0,1,1,1,0,0,0,0,0,Laryngite
+0,1,1,1,0,1,0,0,0,0,Bronchite
+1,0,1,1,0,1,1,0,1,0,Bronchiolite
+1,1,1,0,0,0,0,0,0,1,Bronchiolite
+1,1,0,1,0,0,1,0,0,0,Covid-19
+0,1,0,1,0,0,1,0,0,0,Asthme
+0,0,0,1,1,0,0,0,0,0,Sinusite
+1,1,0,1,0,0,1,0,1,1,Gastro-enterite
+1,1,1,1,0,1,1,0,0,0,Grippe
+0,0,0,1,1,0,0,0,1,0,Migraine
+1,0,0,1,0,1,1,0,0,0,Dengue
+0,1,0,0,0,0,1,0,0,0,Asthme
+1,1,0,0,0,0,0,0,0,0,Bronchite
+1,0,1,1,0,1,0,0,0,0,Angine streptococcique
+1,1,0,1,1,1,0,1,1,0,Covid-19
+1,0,0,0,0,0,0,0,1,1,Gastro-enterite
+0,1,0,0,1,0,0,1,1,0,Otite
+0,1,0,1,1,0,1,0,0,0,Laryngite
+0,1,1,0,0,0,0,0,0,0,Allergie respiratoire
+1,0,1,1,0,1,0,0,0,0,Pharyngite virale
+1,0,0,0,1,1,0,0,0,0,Dengue
+1,0,0,1,1,1,0,0,1,0,Paludisme
+1,0,1,0,1,0,0,0,1,0,Migraine
+0,1,1,0,0,0,0,0,0,1,Pharyngite virale
+0,1,1,1,0,0,0,0,0,0,Allergie respiratoire
+0,0,0,1,1,1,0,0,1,0,Dengue
+1,1,1,0,0,1,1,0,0,0,Pneumonie
+0,1,0,1,1,1,1,0,1,0,Pneumonie
+1,0,0,1,0,0,0,0,0,0,Bronchiolite
+0,0,1,0,1,0,0,0,0,0,Pharyngite virale
+1,0,1,0,1,1,1,0,0,0,Angine streptococcique
+1,1,0,1,1,0,1,1,0,0,Covid-19
+0,0,0,1,0,0,0,0,1,1,Gastro-enterite
+1,1,1,0,0,0,0,0,0,0,Pharyngite virale
+1,1,1,1,0,0,0,0,0,0,Grippe
+1,0,0,1,1,1,1,1,0,0,Covid-19
+0,1,0,1,0,0,1,0,0,0,Sinusite
+1,1,0,0,0,0,1,1,0,0,Covid-19
+0,1,0,1,0,0,0,0,0,0,Bronchite
+0,1,0,1,1,1,0,0,0,0,Grippe
+0,1,0,0,0,0,0,0,0,0,Rhume
+1,0,1,0,0,0,0,0,0,0,Pharyngite virale
+0,1,1,0,1,0,0,0,1,0,Pharyngite virale
+1,1,0,0,1,0,0,1,1,0,Sinusite
+0,1,1,1,1,0,1,0,0,0,Asthme
+1,1,1,0,0,1,0,0,0,1,Pneumonie
+0,0,1,0,0,0,0,0,0,0,Otite
+1,0,1,1,1,0,0,0,1,0,Sinusite
+0,0,1,1,1,1,1,0,0,0,Bronchiolite
+0,1,0,0,1,0,1,0,0,0,Asthme
+0,1,1,0,0,0,0,0,1,0,Rhume
+1,1,0,1,1,1,1,0,0,0,Grippe
+1,1,1,1,0,1,1,0,1,1,Pneumonie
+1,0,0,0,0,1,0,0,0,0,Otite
+1,0,0,1,0,1,0,0,1,1,Dengue
+0,1,1,0,0,0,0,0,0,0,Rhume
+0,1,1,1,0,1,0,0,0,0,Pharyngite virale
+0,0,0,1,0,0,0,0,1,1,Intoxication alimentaire
+0,0,1,0,1,0,1,0,0,1,Allergie respiratoire
+1,1,1,0,1,1,1,0,1,0,Grippe
+1,1,1,1,1,1,0,1,1,1,Paludisme
+1,1,1,1,0,0,1,0,0,0,Pneumonie
+0,1,1,0,0,0,0,1,0,0,Rhume
+1,1,1,0,1,0,1,0,0,0,Bronchiolite
+1,0,0,0,0,1,1,0,0,0,Pneumonie
+1,1,1,1,0,0,1,0,0,0,Bronchite
+1,0,0,1,0,0,0,0,1,0,Otite
+1,0,1,1,1,0,0,0,0,0,Angine streptococcique
+1,0,0,1,1,0,0,0,0,1,Angine streptococcique
+0,1,0,0,1,0,0,0,0,0,Migraine
+0,1,1,1,0,0,1,0,0,0,Pneumonie
+1,0,0,1,0,0,0,0,0,1,Intoxication alimentaire
+1,0,0,1,1,1,0,0,1,0,Dengue
+0,1,1,0,0,1,0,0,0,0,Rhume
+1,1,1,1,0,0,1,1,0,0,Covid-19
+0,1,1,0,1,0,0,0,0,0,Bronchite
+1,0,1,1,0,1,0,0,1,0,Angine streptococcique
+1,1,0,0,0,1,0,0,0,0,Pharyngite virale
+1,0,1,1,0,0,0,0,0,0,Covid-19
+0,0,0,0,1,0,0,0,1,1,Migraine
+1,1,1,1,1,0,1,0,0,0,Bronchiolite
+0,1,1,1,1,1,1,0,0,1,Covid-19
+0,0,1,0,0,0,0,1,0,0,Otite
+0,1,0,1,1,0,1,0,0,1,Bronchite
+1,1,1,0,0,0,0,0,0,0,Bronchite
+0,0,0,1,0,1,0,0,0,0,Migraine
+1,0,0,1,1,1,0,0,0,0,Dengue
+0,0,1,1,0,0,0,0,1,0,Pharyngite virale
+0,1,1,1,0,1,1,0,0,0,Bronchite
+0,1,1,1,1,1,0,1,0,0,Rhume
+1,1,1,0,1,0,0,0,0,0,Sinusite
+0,0,1,1,1,0,0,0,1,1,Intoxication alimentaire
+1,0,1,0,0,1,0,0,1,0,Angine streptococcique
+0,1,1,0,1,1,0,0,0,0,Angine streptococcique
+1,1,0,0,0,1,0,0,1,0,Rhume
+1,0,0,1,1,1,1,0,1,0,Dengue
+1,1,1,1,1,1,0,0,0,0,Sinusite
+1,0,1,0,1,1,1,0,0,0,Angine streptococcique
+0,1,0,1,1,0,1,1,0,0,Asthme
+1,0,1,1,0,1,1,1,0,1,Bronchiolite
+1,1,1,1,0,0,0,0,0,0,Rhume
+1,1,1,0,1,1,0,0,0,0,Grippe
+0,1,0,1,1,1,1,0,0,0,Bronchite
+1,1,1,0,1,1,1,0,0,0,Grippe
+0,1,1,1,1,0,1,0,0,0,Covid-19
+1,1,1,1,1,1,0,1,0,0,Covid-19
+1,1,1,1,0,1,1,0,0,0,Bronchiolite
+0,1,0,0,1,0,1,0,0,0,Asthme
+0,1,0,1,1,0,0,0,1,0,Dengue
+0,1,1,0,0,0,0,0,0,1,Bronchite
+1,0,0,1,1,1,0,0,0,0,Paludisme
+0,1,0,1,0,0,0,0,0,0,Allergie respiratoire
+1,0,0,1,1,1,0,0,0,1,Dengue
+1,0,0,0,1,1,0,0,1,0,Dengue
+0,1,1,0,0,1,1,0,0,0,Laryngite
+0,0,1,1,1,0,0,0,0,0,Sinusite
+0,1,0,1,0,0,0,0,0,0,Asthme
+0,1,1,1,1,0,0,0,0,0,Laryngite
+1,1,0,1,0,0,1,0,1,1,Pneumonie
+0,0,0,0,1,1,0,0,1,0,Migraine
+1,0,1,1,0,0,1,0,0,0,Laryngite
+0,1,0,1,0,0,1,0,0,0,Bronchiolite
+1,1,0,0,1,0,1,0,0,0,Pneumonie
+0,0,1,1,0,1,0,0,0,0,Laryngite
+1,0,1,1,0,0,0,0,0,1,Pharyngite virale
+1,1,1,1,1,1,1,0,0,0,Pneumonie
+0,1,0,1,1,0,1,1,0,0,Covid-19
+1,1,0,1,1,1,1,0,0,0,Pneumonie
+0,1,1,1,0,1,1,0,0,0,Covid-19
+0,1,0,1,1,0,0,0,0,0,Rhume
+1,1,1,1,1,1,1,0,0,0,Grippe
+0,0,0,1,1,1,0,1,1,0,Dengue
+0,1,1,1,0,0,0,0,0,0,Bronchite
+1,1,1,0,1,1,0,0,0,0,Grippe
+0,1,0,1,0,1,0,0,0,1,Covid-19
+0,0,1,0,0,0,0,0,1,0,Intoxication alimentaire
+0,0,0,1,1,0,0,0,1,0,Sinusite
+0,0,1,1,0,0,0,0,0,0,Otite
+1,0,0,1,0,0,0,1,1,0,Covid-19
+0,1,0,1,1,0,1,0,0,0,Asthme
+1,0,1,1,1,1,0,1,0,0,Grippe
+0,1,1,1,1,1,0,0,0,0,Grippe
+1,1,0,0,1,1,0,0,0,0,Dengue
+1,1,1,1,1,0,0,1,0,0,Covid-19
+1,1,1,1,0,1,0,0,1,0,Angine streptococcique
+0,1,0,1,1,1,1,1,0,0,Asthme
+0,0,0,0,1,0,0,0,1,0,Migraine
+0,1,0,0,1,1,1,0,0,0,Asthme
+0,0,1,1,1,0,0,1,0,0,Rhume
+0,1,0,1,0,1,0,0,1,1,Intoxication alimentaire
+1,0,0,0,0,1,0,0,0,0,Dengue
