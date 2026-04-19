@@ -1,7 +1,7 @@
 ﻿import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, Filter, ArrowUpDown, UserPlus, Eye, Edit2, Trash2, ChevronLeft, ChevronRight, Phone, Droplets, X, CheckSquare, Loader2, CheckCircle2, Users, UserCheck, UserX } from 'lucide-react';
+import { Search, Filter, ArrowUpDown, UserPlus, Eye, Edit2, Trash2, ChevronLeft, ChevronRight, Phone, Droplets, X, CheckSquare, Loader2, CheckCircle2, Users, UserCheck, UserX, FileText } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ROUTES } from '../routes';
+import { patientRecordPath, ROUTES } from '../routes';
 import { useAppData } from '../data/appData';
 import type { Patient } from '../services/mockApi';
 import { useToast } from '../ui/toast';
@@ -124,6 +124,11 @@ export default function Patients() {
     }
     selectPatient(id);
     navigate(ROUTES.consultation);
+  };
+
+  const openMedicalRecord = (id: string) => {
+    selectPatient(id);
+    navigate(patientRecordPath(id));
   };
 
   useEffect(
@@ -322,7 +327,14 @@ export default function Patients() {
                   <div className="flex items-center gap-2"><Droplets size={13} className="text-slate-400" /><span className="px-2 py-1 rounded bg-slate-100 text-slate-700 text-[10px] font-extrabold border border-slate-200">{patient.blood}</span></div>
                 </div>
 
-                <div className={`mt-4 grid gap-2 ${canManage && canOpenConsultation ? 'grid-cols-3' : canManage || canOpenConsultation ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                <div className={`mt-4 grid gap-2 ${canManage && canOpenConsultation ? 'grid-cols-4' : canManage ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                  <button
+                    onClick={() => openMedicalRecord(patient.id)}
+                    className="h-10 rounded-xl border border-slate-200 text-slate-600 flex items-center justify-center gap-1.5 text-xs font-bold hover:bg-slate-50"
+                  >
+                    <FileText size={15} />
+                    Dossier
+                  </button>
                   {canOpenConsultation ? (
                     <button onClick={() => openConsultationFor(patient.id)} className="h-10 rounded-xl border border-slate-200 text-slate-600 flex items-center justify-center gap-1.5 text-xs font-bold hover:bg-slate-50"><Eye size={15} />Consul.</button>
                   ) : null}
@@ -380,6 +392,13 @@ export default function Patients() {
                       <td className="px-6 py-4"><span className="px-2 py-1 rounded bg-slate-100 text-slate-700 text-[10px] font-extrabold border border-slate-200">{patient.blood}</span></td>
                       <td className="px-6 py-4 text-right">
                         <div className="flex items-center justify-end gap-1">
+                          <button
+                            aria-label={`Voir dossier medical ${patient.name}`}
+                            onClick={() => openMedicalRecord(patient.id)}
+                            className="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"
+                          >
+                            <FileText size={16} />
+                          </button>
                           {canOpenConsultation ? (
                             <button aria-label={`Ouvrir consultation ${patient.name}`} onClick={() => openConsultationFor(patient.id)} className="p-2 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all"><Eye size={16} /></button>
                           ) : null}
@@ -478,30 +497,53 @@ function EditPatientModal({
 }) {
   const [name, setName] = useState(patient.name);
   const [phone, setPhone] = useState(patient.phone);
+  const [email, setEmail] = useState(patient.email || '');
   const [blood, setBlood] = useState(patient.blood);
   const [status, setStatus] = useState<'Actif' | 'Inactif'>(patient.status);
+  const [allergies, setAllergies] = useState(patient.allergies || '');
+  const [history, setHistory] = useState(patient.history || '');
+  const [hospitalizations, setHospitalizations] = useState(patient.hospitalizations || '');
+  const [labResults, setLabResults] = useState(patient.labResults || '');
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/40 grid place-items-center p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-xl">
+      <div className="w-full max-w-3xl bg-white rounded-2xl border border-slate-200 shadow-xl max-h-[90vh] overflow-hidden">
         <div className="p-4 border-b border-slate-100 flex items-center justify-between">
           <h3 className="text-base font-extrabold text-slate-900">Modifier patient</h3>
           <button onClick={onClose} className="p-2 rounded-lg text-slate-400 hover:bg-slate-100">
             <X size={16} />
           </button>
         </div>
-        <div className="p-4 space-y-3">
-          <input value={name} onChange={(e) => setName(e.target.value)} className="input" placeholder="Nom complet" aria-label="Nom complet" />
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} className="input" placeholder="Telephone" aria-label="Telephone" />
-          <input value={blood} onChange={(e) => setBlood(e.target.value)} className="input" placeholder="Groupe sanguin" aria-label="Groupe sanguin" />
-          <select value={status} onChange={(e) => setStatus(e.target.value as 'Actif' | 'Inactif')} className="input" aria-label="Statut du patient">
-            <option value="Actif">Actif</option>
-            <option value="Inactif">Inactif</option>
-          </select>
+        <div className="p-4 space-y-4 overflow-y-auto max-h-[calc(90vh-132px)]">
+          <div className="grid gap-3 md:grid-cols-2">
+            <input value={name} onChange={(e) => setName(e.target.value)} className="input" placeholder="Nom complet" aria-label="Nom complet" />
+            <input value={phone} onChange={(e) => setPhone(e.target.value)} className="input" placeholder="Telephone" aria-label="Telephone" />
+            <input value={email} onChange={(e) => setEmail(e.target.value)} className="input" placeholder="Email" aria-label="Email patient" />
+            <input value={blood} onChange={(e) => setBlood(e.target.value)} className="input" placeholder="Groupe sanguin" aria-label="Groupe sanguin" />
+            <select value={status} onChange={(e) => setStatus(e.target.value as 'Actif' | 'Inactif')} className="input md:col-span-2" aria-label="Statut du patient">
+              <option value="Actif">Actif</option>
+              <option value="Inactif">Inactif</option>
+            </select>
+          </div>
+
+          <textarea value={allergies} onChange={(e) => setAllergies(e.target.value)} className="input min-h-24" placeholder="Allergies" aria-label="Allergies" />
+          <textarea value={history} onChange={(e) => setHistory(e.target.value)} className="input min-h-28" placeholder="Antecedents medicaux" aria-label="Antecedents medicaux" />
+          <textarea value={hospitalizations} onChange={(e) => setHospitalizations(e.target.value)} className="input min-h-28" placeholder="Hospitalisations precedentes" aria-label="Hospitalisations precedentes" />
+          <textarea value={labResults} onChange={(e) => setLabResults(e.target.value)} className="input min-h-28" placeholder="Examens biologiques / resultats" aria-label="Examens biologiques et resultats" />
         </div>
         <div className="p-4 border-t border-slate-100 flex justify-end gap-2">
           <button onClick={onClose} className="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 text-sm font-bold">Annuler</button>
-          <button onClick={() => onSave({ name: name.trim(), phone: phone.trim(), blood: blood.trim(), status })} className="px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold">
+          <button onClick={() => onSave({
+            name: name.trim(),
+            phone: phone.trim(),
+            email: email.trim(),
+            blood: blood.trim(),
+            status,
+            allergies: allergies.trim(),
+            history: history.trim(),
+            hospitalizations: hospitalizations.trim(),
+            labResults: labResults.trim(),
+          })} className="px-4 py-2 rounded-lg bg-primary text-white text-sm font-bold">
             Enregistrer
           </button>
         </div>

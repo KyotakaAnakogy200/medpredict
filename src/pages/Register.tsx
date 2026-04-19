@@ -35,7 +35,7 @@ export default function Register({
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
-  const [role, setRole] = useState<UserRole>('medecin');
+  const [role, setRole] = useState<UserRole>('patient');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -168,7 +168,7 @@ export default function Register({
               </div>
               <div>
                 <h1 className="text-xl font-extrabold tracking-tight">Creer un compte</h1>
-                <p className="text-xs font-semibold text-blue-100">Admin, Medecin, Secretaire ou Patient</p>
+                <p className="text-xs font-semibold text-blue-100">Inscription patient ou medecin</p>
               </div>
             </div>
           </div>
@@ -259,11 +259,12 @@ export default function Register({
                   onChange={(e) => setRole(e.target.value as UserRole)}
                   className="input"
                 >
-                  <option value="admin">Admin</option>
                   <option value="medecin">Medecin</option>
-                  <option value="secretaire">Secretaire</option>
                   <option value="patient">Patient</option>
                 </select>
+                <p className="text-[11px] font-medium text-slate-500">
+                  Les comptes administrateur et secretaire sont crees uniquement par l administration.
+                </p>
               </div>
 
               <div className="space-y-1.5">

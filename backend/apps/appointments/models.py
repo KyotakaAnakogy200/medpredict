@@ -5,6 +5,7 @@ from apps.patients.models import Patient
 
 class Appointment(models.Model):
     class Status(models.TextChoices):
+        DEMANDE = "demande", "Demande"
         PLANIFIE = "planifie", "Planifie"
         CONFIRME = "confirme", "Confirme"
         EN_COURS = "en_cours", "En cours"
@@ -14,6 +15,10 @@ class Appointment(models.Model):
     class Source(models.TextChoices):
         STAFF = "staff", "Staff"
         PATIENT = "patient", "Patient"
+
+    class ConsultationMode(models.TextChoices):
+        PRESENTIEL = "presentiel", "Presentiel"
+        VISIO = "visio", "Visio"
 
     patient = models.ForeignKey(Patient, on_delete=models.CASCADE, related_name="appointments")
     doctor = models.ForeignKey(
@@ -33,6 +38,14 @@ class Appointment(models.Model):
     requested_by_email = models.EmailField(blank=True)
     patient_symptoms = models.TextField(blank=True)
     patient_concerns = models.TextField(blank=True)
+    consultation_mode = models.CharField(
+        max_length=20,
+        choices=ConsultationMode.choices,
+        default=ConsultationMode.PRESENTIEL,
+    )
+    meeting_link = models.URLField(blank=True)
+    reminder_day_sent_at = models.DateTimeField(null=True, blank=True)
+    reminder_two_hours_sent_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

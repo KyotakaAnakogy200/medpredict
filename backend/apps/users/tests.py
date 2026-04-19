@@ -5,6 +5,8 @@ from django.test import override_settings
 from rest_framework import status
 from rest_framework.test import APITestCase
 
+from apps.patients.models import Patient
+
 
 class AuthApiTests(APITestCase):
     def setUp(self):
@@ -100,6 +102,38 @@ class AuthApiTests(APITestCase):
         self.assertTrue(patient.is_active)
         self.assertFalse(register_response.data.get("requires_admin_approval", False))
         self.assertTrue(mock_send_mail.called)
+        self.assertTrue(Patient.objects.filter(user=patient, email__iexact="new-patient@test.local").exists())
+
+    def test_public_register_cannot_create_admin_or_secretary_accounts(self):
+        admin_attempt = self.client.post(
+            "/api/auth/register/",
+            {
+                "email": "forbidden-admin@test.local",
+                "first_name": "Fake",
+                "last_name": "Admin",
+                "role": "admin",
+                "password": "Admin123!",
+                "password_confirm": "Admin123!",
+            },
+            format="json",
+        )
+        self.assertEqual(admin_attempt.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("role", admin_attempt.data)
+
+        secretary_attempt = self.client.post(
+            "/api/auth/register/",
+            {
+                "email": "forbidden-secretary@test.local",
+                "first_name": "Fake",
+                "last_name": "Secretary",
+                "role": "secretaire",
+                "password": "Secretary123!",
+                "password_confirm": "Secretary123!",
+            },
+            format="json",
+        )
+        self.assertEqual(secretary_attempt.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("role", secretary_attempt.data)
 
     @patch("apps.users.views.send_mail", side_effect=Exception("smtp down"))
     def test_register_stays_successful_when_email_fails(self, _mock_send_mail):
@@ -401,3 +435,4 @@ class AuthApiTests(APITestCase):
         user = get_user_model().objects.get(email="new-patient-google@test.local")
         self.assertEqual(user.role, "patient")
         self.assertFalse(user.has_usable_password())
+        self.assertTrue(Patient.objects.filter(user=user, email__iexact="new-patient-google@test.local").exists())

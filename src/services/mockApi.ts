@@ -16,6 +16,8 @@ export type Patient = {
   sex?: string;
   allergies?: string;
   history?: string;
+  hospitalizations?: string;
+  labResults?: string;
 };
 
 export type Appointment = {
@@ -35,6 +37,10 @@ export type Appointment = {
   concerns?: string;
   requestedBy?: string;
   source?: 'patient' | 'staff';
+  consultationMode?: 'presentiel' | 'visio';
+  meetingLink?: string;
+  reminderDaySentAt?: string;
+  reminderTwoHoursSentAt?: string;
 };
 
 export type Conversation = {
@@ -111,17 +117,94 @@ function resolveSelectedPatientKey(scope?: string) {
 
 export const initialState: AppState = {
   patients: [
-    { id: '#MP-29381', name: 'Marcel Loua', status: 'Actif', phone: '+224 620 11 22 33', blood: 'O+', initials: 'ML', tone: 'blue' },
-    { id: '#MP-82736', name: 'Yves Haba', status: 'Inactif', phone: '+224 621 44 55 66', blood: 'A-', initials: 'YH', tone: 'amber' },
-    { id: '#MP-19283', name: 'Adelle Loua', status: 'Actif', phone: '+224 622 77 88 99', blood: 'AB+', initials: 'AL', tone: 'violet', rare: true },
-    { id: '#MP-77382', name: 'Mouctar Camara', status: 'Actif', phone: '+224 623 10 20 30', blood: 'B+', initials: 'MC', tone: 'teal' },
-    { id: '#MP-56473', name: 'Aissatou Diallo', status: 'Actif', phone: '+224 624 30 40 50', blood: 'O-', initials: 'AD', tone: 'indigo', universal: true },
+    {
+      id: '#MP-29381',
+      name: 'Marcel Loua',
+      status: 'Actif',
+      phone: '+224 620 11 22 33',
+      blood: 'O+',
+      initials: 'ML',
+      tone: 'blue',
+      email: 'marcel.loua@medpredict.local',
+      dateOfBirth: '1988-06-14',
+      sex: 'M',
+      allergies: 'Penicilline',
+      history: 'Antecedent d hypertension arterielle. Suivi annuel cardiometabolique.',
+      hospitalizations: 'Hospitalisation courte en 2023 pour bilan hypertensif et adaptation therapeutique.',
+      labResults: 'Bilan lipidique legerement eleve. Glycemie a jeun stable. Creatininemie normale.',
+    },
+    {
+      id: '#MP-82736',
+      name: 'Yves Haba',
+      status: 'Inactif',
+      phone: '+224 621 44 55 66',
+      blood: 'A-',
+      initials: 'YH',
+      tone: 'amber',
+      email: 'yves.haba@medpredict.local',
+      dateOfBirth: '1979-03-02',
+      sex: 'M',
+      allergies: 'Aucune connue',
+      history: 'Ancien tabagisme. Douleurs thoraciques episodiques deja explorees.',
+      hospitalizations: 'Passage aux urgences en 2024 pour douleur thoracique atypique sans complication.',
+      labResults: 'ECG normal. Troponines negatives. Bilan sanguin rassurant.',
+    },
+    {
+      id: '#MP-19283',
+      name: 'Adelle Loua',
+      status: 'Actif',
+      phone: '+224 622 77 88 99',
+      blood: 'AB+',
+      initials: 'AL',
+      tone: 'violet',
+      rare: true,
+      email: 'adelle.loua@medpredict.local',
+      dateOfBirth: '1996-11-21',
+      sex: 'F',
+      allergies: 'Iode',
+      history: 'Migraine chronique. Suivi ORL pour rhinite allergique.',
+      hospitalizations: 'Aucune hospitalisation recente.',
+      labResults: 'NFS et CRP normales. Test allergologique positif aux acariens.',
+    },
+    {
+      id: '#MP-77382',
+      name: 'Mouctar Camara',
+      status: 'Actif',
+      phone: '+224 623 10 20 30',
+      blood: 'B+',
+      initials: 'MC',
+      tone: 'teal',
+      email: 'mouctar.camara@medpredict.local',
+      dateOfBirth: '1983-09-09',
+      sex: 'M',
+      allergies: 'Aucune connue',
+      history: 'Dermatite atopique recurrente. Bonne reponse au traitement local.',
+      hospitalizations: 'Aucune hospitalisation documentee.',
+      labResults: 'Biopsie cutanee benigne. Pas d anomalie biologique associee.',
+    },
+    {
+      id: '#MP-56473',
+      name: 'Aissatou Diallo',
+      status: 'Actif',
+      phone: '+224 624 30 40 50',
+      blood: 'O-',
+      initials: 'AD',
+      tone: 'indigo',
+      universal: true,
+      email: 'aissatou.diallo@medpredict.local',
+      dateOfBirth: '1991-01-30',
+      sex: 'F',
+      allergies: 'Latex',
+      history: 'Asthme leger intermittent. Vaccinations a jour.',
+      hospitalizations: 'Observation de 24h en 2022 pour exacerbation asthmatique moderee.',
+      labResults: 'EFR compatibles avec asthme intermittent. Saturation normale au repos.',
+    },
   ],
   appointments: [
-    { id: 1, date: today, time: '09:00', patient: 'Marcel Loua', doctor: 'Dr. Fatoumata Sylla', reason: 'Examen annuel', status: 'Confirme', source: 'staff' },
-    { id: 2, date: today, time: '10:30', patient: 'Yves Haba', doctor: 'Dr. Mamadou Bah', reason: 'Evaluation douleurs thoraciques', status: 'Planifie', priority: 'Haute', initials: 'YH', source: 'staff' },
-    { id: 3, date: today, time: '11:15', patient: 'Adelle Loua', doctor: 'Dr. Fatoumata Sylla', reason: 'Visite de controle', status: 'Annule', source: 'staff' },
-    { id: 4, date: today, time: '13:00', patient: 'Mouctar Camara', doctor: 'Dr. Aissatou Diallo', reason: 'Consultation dermatologie', status: 'Termine', report: true, initials: 'MC', source: 'staff' },
+    { id: 1, date: today, time: '09:00', patient: 'Marcel Loua', patientEmail: 'marcel.loua@medpredict.local', doctor: 'Dr. Fatoumata Sylla', reason: 'Examen annuel', status: 'Confirme', source: 'staff', consultationMode: 'presentiel', reminderDaySentAt: new Date().toISOString() },
+    { id: 2, date: today, time: '10:30', patient: 'Yves Haba', patientEmail: 'yves.haba@medpredict.local', doctor: 'Dr. Mamadou Bah', reason: 'Evaluation douleurs thoraciques', status: 'Planifie', priority: 'Haute', initials: 'YH', source: 'staff', consultationMode: 'presentiel', reminderTwoHoursSentAt: new Date().toISOString() },
+    { id: 3, date: today, time: '11:15', patient: 'Adelle Loua', patientEmail: 'adelle.loua@medpredict.local', doctor: 'Dr. Fatoumata Sylla', reason: 'Visite de controle', status: 'Annule', source: 'staff', consultationMode: 'visio', meetingLink: 'https://meet.google.com/abc-defg-hij' },
+    { id: 4, date: today, time: '13:00', patient: 'Mouctar Camara', patientEmail: 'mouctar.camara@medpredict.local', doctor: 'Dr. Aissatou Diallo', reason: 'Consultation dermatologie', status: 'Termine', report: true, initials: 'MC', source: 'staff', consultationMode: 'presentiel' },
   ],
   conversations: [
     { id: 1, name: 'Dr. Fatoumata Sylla', role: 'Cardiologie', lastMessage: 'Resultats analyses envoyes.', time: '09:42', unread: 2, online: true },

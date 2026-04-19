@@ -16,7 +16,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { useAppData } from '../data/appData';
 import { allSymptomsFr, getSymptomsByCategory, symptomCategoriesFr } from '../data/symptomsFr';
-import { ROUTES } from '../routes';
+import { patientRecordPath, ROUTES } from '../routes';
 import { djangoApi, type ConsultationRecord } from '../services/djangoApi';
 import { useSessionStore } from '../stores/sessionStore';
 import { useToast } from '../ui/toast';
@@ -617,6 +617,27 @@ export default function Consultation() {
             <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
               {selectedPatient ? `${selectedPatient.name} - ID: ${selectedPatient.id}` : 'Patient non selectionne'}
             </h3>
+            {selectedPatient ? (
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Link
+                  to={patientRecordPath(selectedPatient.id)}
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
+                >
+                  <FileText size={14} />
+                  Voir le dossier medical
+                </Link>
+                {selectedPatient.allergies ? (
+                  <span className="max-w-full rounded-xl border border-rose-100 bg-rose-50 px-3 py-2 text-[11px] font-bold text-rose-700 break-words">
+                    Allergies: {selectedPatient.allergies}
+                  </span>
+                ) : null}
+                {selectedPatient.history ? (
+                  <span className="max-w-full rounded-xl border border-blue-100 bg-blue-50 px-3 py-2 text-[11px] font-bold text-blue-700 break-words">
+                    Antecedents: {selectedPatient.history.length > 80 ? `${selectedPatient.history.slice(0, 80).trim()}...` : selectedPatient.history}
+                  </span>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
 

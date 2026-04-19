@@ -178,6 +178,12 @@ export type MedecinRecord = {
   full_name?: string;
 };
 
+export type MedecinAvailabilityParams = {
+  date?: string;
+  time?: string;
+  exclude_appointment_id?: number | string;
+};
+
 export type AppointmentAvailability = {
   date: string;
   slots: Array<{ time: string; occupied: boolean }>;
@@ -191,6 +197,11 @@ export type PatientAppointmentRequestPayload = {
   objective: string;
   symptoms?: string;
   concerns?: string;
+  consultation_mode?: 'presentiel' | 'visio';
+};
+
+export type AppointmentMeetingLinkPayload = {
+  meeting_link?: string;
 };
 
 export type AdminUserUpdatePayload = {
@@ -468,7 +479,8 @@ export const djangoApi = {
   authMe: (config: ApiConfig) => request<AuthMe>(config, '/api/auth/me/'),
   updateProfile: (config: ApiConfig, payload: UpdateProfilePayload | FormData) =>
     request<AuthMe>(config, '/api/auth/profile/', { method: 'PATCH', body: payload instanceof FormData ? payload : JSON.stringify(payload) }),
-  listMedecins: (config: ApiConfig) => request<MedecinRecord[]>(config, '/api/auth/medecins/'),
+  listMedecins: (config: ApiConfig, params?: MedecinAvailabilityParams) =>
+    request<MedecinRecord[]>(config, `/api/auth/medecins/${buildQuery(params)}`),
   listAdminUsers: (config: ApiConfig) => request<AdminUserRecord[]>(config, '/api/auth/admin/users/'),
   adminCreateUser: (config: ApiConfig, payload: RegisterPayload | FormData) =>
     request<AuthMe>(config, '/api/auth/admin/users/', { method: 'POST', body: payload instanceof FormData ? payload : JSON.stringify(payload) }),
@@ -494,6 +506,8 @@ export const djangoApi = {
     request<unknown>(config, '/api/appointments/patient/', { method: 'POST', body: JSON.stringify(payload) }),
   updateAppointment: (config: ApiConfig, id: string | number, payload: Record<string, unknown>) =>
     request<unknown>(config, `/api/appointments/${id}/`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  updateAppointmentMeetingLink: (config: ApiConfig, id: string | number, payload: AppointmentMeetingLinkPayload) =>
+    request<unknown>(config, `/api/appointments/${id}/meeting-link/`, { method: 'PATCH', body: JSON.stringify(payload) }),
   deleteAppointment: (config: ApiConfig, id: string | number) =>
     request<unknown>(config, `/api/appointments/${id}/`, { method: 'DELETE' }),
   createConsultation: (config: ApiConfig, payload: Record<string, unknown>) =>

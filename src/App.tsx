@@ -16,6 +16,7 @@ type RegisterResult = {
 const Layout = lazy(() => import('./components/Layout'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Patients = lazy(() => import('./pages/Patients'));
+const PatientMedicalRecord = lazy(() => import('./pages/PatientMedicalRecord'));
 const AddPatient = lazy(() => import('./pages/AddPatient'));
 const Appointments = lazy(() => import('./pages/Appointments'));
 const Consultation = lazy(() => import('./pages/Consultation'));
@@ -101,6 +102,7 @@ function ProtectedApp({
         <Route path={ROUTES.dashboardAlias} element={<Navigate to={ROUTES.dashboard} replace />} />
         <Route path={ROUTES.profile} element={<Profile />} />
         <Route path={ROUTES.patients} element={<RoleGuard role={role} allowed={['medecin', 'secretaire']}><Patients /></RoleGuard>} />
+        <Route path={ROUTES.patientRecord} element={<RoleGuard role={role} allowed={['medecin', 'secretaire']}><PatientMedicalRecord /></RoleGuard>} />
         <Route path={ROUTES.addPatient} element={<RoleGuard role={role} allowed={['medecin', 'secretaire']}><AddPatient /></RoleGuard>} />
         <Route path={ROUTES.appointments} element={<RoleGuard role={role} allowed={['medecin', 'secretaire']}><Appointments /></RoleGuard>} />
         <Route path={ROUTES.consultation} element={<RoleGuard role={role} allowed={['medecin']}><Consultation /></RoleGuard>} />

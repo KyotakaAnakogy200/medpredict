@@ -4,9 +4,12 @@ import {
   CalendarDays,
   CheckCircle2,
   Clock3,
+  ExternalLink,
+  Link2,
   Loader2,
   MoreVertical,
   Plus,
+  Save,
   Search,
   Stethoscope,
   Trash2,
@@ -27,6 +30,13 @@ type DoctorOption = {
   label: string;
 };
 
+function mapDoctorOptions(rows: Array<{ id: number; full_name?: string; first_name?: string; last_name?: string; email: string }>): DoctorOption[] {
+  return rows.map((row) => ({
+    id: String(row.id),
+    label: row.full_name || `${row.first_name || ''} ${row.last_name || ''}`.trim() || row.email || `Medecin #${row.id}`,
+  }));
+}
+
 const mockDoctorOptions: DoctorOption[] = [
   { id: 'mock-dr-1', label: 'Dr. Fatoumata Sylla' },
   { id: 'mock-dr-2', label: 'Dr. Mamadou Bah' },
@@ -35,6 +45,11 @@ const mockDoctorOptions: DoctorOption[] = [
 
 type StatusFilter = 'Tous' | 'Demande' | 'Confirme' | 'Planifie' | 'Termine' | 'Annule';
 type SourceFilter = 'Tous' | 'patient' | 'staff';
+
+function consultationModeTone(mode?: 'presentiel' | 'visio') {
+  if (mode === 'visio') return 'bg-fuchsia-50 text-fuchsia-700 border-fuchsia-100';
+  return 'bg-cyan-50 text-cyan-700 border-cyan-100';
+}
 
 function statusTone(status: StatusFilter | string) {
   if (status === 'Demande') return 'bg-amber-50 text-amber-700 border-amber-100';
@@ -65,8 +80,14 @@ export default function Appointments() {
   const [newDate, setNewDate] = useState(new Date().toISOString().slice(0, 10));
   const [newTime, setNewTime] = useState('09:00');
   const [newReason, setNewReason] = useState('');
+  const [newConsultationMode, setNewConsultationMode] = useState<'presentiel' | 'visio'>('presentiel');
+  const [newMeetingLink, setNewMeetingLink] = useState('');
   const [assignment, setAssignment] = useState<Record<number, string>>({});
   const [assigningId, setAssigningId] = useState<number | null>(null);
+  const [assignmentOptions, setAssignmentOptions] = useState<Record<number, DoctorOption[]>>({});
+  const [loadingAssignmentOptions, setLoadingAssignmentOptions] = useState<Record<number, boolean>>({});
+  const [meetingLinkDrafts, setMeetingLinkDrafts] = useState<Record<number, string>>({});
+  const [savingMeetingId, setSavingMeetingId] = useState<number | null>(null);
 
   const {
     appointments,
@@ -75,6 +96,7 @@ export default function Appointments() {
     addAppointment,
     assignAppointment,
     setAppointmentStatus,
+    updateAppointmentMeetingLink,
     deleteAppointment,
   } = useAppData();
 
@@ -86,6 +108,7 @@ export default function Appointments() {
 
   const canManage = role === 'secretaire';
   const canOpenConsultation = role === 'medecin';
+  const canManageMeetingLink = role === 'secretaire' || role === 'medecin';
   const actorLabel = canManage ? 'Secretaire' : canOpenConsultation ? 'Medecin' : 'Utilisateur';
   const deferredQuery = useDeferredValue(query);
 
@@ -101,7 +124,7 @@ export default function Appointments() {
     if (!canManage) return;
     if (backendMode !== 'api' || !token) {
       setDoctorOptions(mockDoctorOptions);
-      setNewDoctorId((prev) => prev || mockDoctorOptions[0]?.id || '');
+      setNewDoctorId((prev) => (prev && mockDoctorOptions.some((d) => d.id === prev) ? prev : mockDoctorOptions[0]?.id || ''));
       return;
     }
 
@@ -109,13 +132,10 @@ export default function Appointments() {
     setLoadingDoctors(true);
 
     djangoApi
-      .listMedecins(apiConfig)
+      .listMedecins(apiConfig, { date: newDate, time: newTime })
       .then((rows) => {
         if (!mounted) return;
-        const mapped = rows.map((row) => ({
-          id: String(row.id),
-          label: row.full_name || `${row.first_name || ''} ${row.last_name || ''}`.trim() || row.email || `Medecin #${row.id}`,
-        }));
+        const mapped = mapDoctorOptions(rows);
         setDoctorOptions(mapped);
         setNewDoctorId((prev) => (prev && mapped.some((d) => d.id === prev) ? prev : mapped[0]?.id || ''));
       })
@@ -123,7 +143,7 @@ export default function Appointments() {
         if (!mounted) return;
         setDoctorOptions([]);
         setNewDoctorId('');
-        pushToast(error instanceof Error ? error.message : 'Chargement des medecins impossible.', 'error');
+        pushToast(error instanceof Error ? error.message : 'Chargement des medecins disponibles impossible.', 'error');
       })
       .finally(() => {
         if (mounted) setLoadingDoctors(false);
@@ -132,7 +152,7 @@ export default function Appointments() {
     return () => {
       mounted = false;
     };
-  }, [apiConfig, backendMode, canManage, pushToast, token]);
+  }, [apiConfig, backendMode, canManage, newDate, newTime, pushToast, token]);
 
   const openConsultation = (patientName: string) => {
     if (!canOpenConsultation) {
@@ -166,7 +186,7 @@ export default function Appointments() {
       .filter((a) => {
         const matchQuery =
           !q ||
-          `${a.patient} ${a.doctor || ''} ${a.reason} ${a.time} ${a.objective || ''} ${a.symptoms || ''} ${a.concerns || ''}`
+          `${a.patient} ${a.doctor || ''} ${a.reason} ${a.time} ${a.objective || ''} ${a.symptoms || ''} ${a.concerns || ''} ${a.consultationMode || ''} ${a.meetingLink || ''}`
             .toLowerCase()
             .includes(q);
         const matchStatus = statusFilter === 'Tous' || a.status === statusFilter;
@@ -189,6 +209,50 @@ export default function Appointments() {
 
   const hasActiveFilters = Boolean(query.trim()) || statusFilter !== 'Tous' || sourceFilter !== 'Tous';
   const isFiltering = query !== deferredQuery;
+
+  useEffect(() => {
+    if (!canManage) return;
+
+    const pendingItems = dayAppointments.filter((apt) => apt.status === 'Demande' && apt.date && apt.time);
+    if (pendingItems.length === 0) {
+      setAssignmentOptions({});
+      setLoadingAssignmentOptions({});
+      return;
+    }
+
+    if (backendMode !== 'api' || !token) {
+      const nextOptions = Object.fromEntries(pendingItems.map((apt) => [apt.id, mockDoctorOptions]));
+      setAssignmentOptions(nextOptions);
+      setLoadingAssignmentOptions({});
+      return;
+    }
+
+    let mounted = true;
+    setLoadingAssignmentOptions(Object.fromEntries(pendingItems.map((apt) => [apt.id, true])));
+
+    Promise.all(
+      pendingItems.map(async (apt) => {
+        try {
+          const rows = await djangoApi.listMedecins(apiConfig, {
+            date: apt.date,
+            time: apt.time,
+            exclude_appointment_id: apt.id,
+          });
+          return [apt.id, mapDoctorOptions(rows)] as const;
+        } catch {
+          return [apt.id, []] as const;
+        }
+      }),
+    ).then((entries) => {
+      if (!mounted) return;
+      setAssignmentOptions(Object.fromEntries(entries));
+      setLoadingAssignmentOptions(Object.fromEntries(pendingItems.map((apt) => [apt.id, false])));
+    });
+
+    return () => {
+      mounted = false;
+    };
+  }, [apiConfig, backendMode, canManage, dayAppointments, token]);
 
   return (
     <div className="page-shell space-y-6">
@@ -356,6 +420,9 @@ export default function Appointments() {
                       <span className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${sourceTone(apt.source)}`}>
                         {apt.source === 'patient' ? 'Demande patient' : 'Staff'}
                       </span>
+                      <span className={`rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider ${consultationModeTone(apt.consultationMode)}`}>
+                        {apt.consultationMode === 'visio' ? 'Visio' : 'Presentiel'}
+                      </span>
                     </div>
 
                     <p className="text-sm font-semibold text-slate-700">{apt.reason}</p>
@@ -364,9 +431,17 @@ export default function Appointments() {
                       <span className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2 py-1">
                         <Stethoscope size={12} /> {apt.doctor || 'A attribuer'}
                       </span>
+                      <span className="rounded-full bg-slate-50 px-2 py-1">
+                        Mode: {apt.consultationMode === 'visio' ? 'Visio' : 'Presentiel'}
+                      </span>
                       {apt.source === 'patient' && apt.patientEmail ? (
                         <span className="rounded-full bg-slate-50 px-2 py-1">Contact: {apt.patientEmail}</span>
                       ) : null}
+                      <span className={`rounded-full px-2 py-1 ${apt.patientEmail ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}`}>
+                        {apt.patientEmail ? 'Rappels auto: J-1 + 2h' : 'Rappel email indisponible'}
+                      </span>
+                      {apt.reminderDaySentAt ? <span className="rounded-full bg-blue-50 px-2 py-1 text-blue-700">J-1 envoye</span> : null}
+                      {apt.reminderTwoHoursSentAt ? <span className="rounded-full bg-indigo-50 px-2 py-1 text-indigo-700">2h envoye</span> : null}
                     </div>
 
                     {apt.objective || apt.symptoms || apt.concerns ? (
@@ -376,21 +451,100 @@ export default function Appointments() {
                         {apt.concerns ? <span className="rounded-full bg-slate-50 px-2 py-1">Preoccupations: {apt.concerns}</span> : null}
                       </div>
                     ) : null}
+
+                    {apt.consultationMode === 'visio' ? (
+                      <div className="rounded-2xl border border-fuchsia-100 bg-fuchsia-50/60 p-3">
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                          <div>
+                            <p className="text-[11px] font-extrabold uppercase tracking-wider text-fuchsia-700">Salle visio</p>
+                            <p className="mt-1 text-xs font-medium text-fuchsia-900">
+                              {apt.meetingLink ? 'Le lien de reunion est pret pour ce rendez-vous.' : 'Aucun lien de reunion n a encore ete renseigne.'}
+                            </p>
+                          </div>
+                          {apt.meetingLink ? (
+                            <a
+                              href={apt.meetingLink}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 rounded-xl border border-fuchsia-200 bg-white px-3 py-2 text-sm font-bold text-fuchsia-700 hover:bg-fuchsia-100"
+                            >
+                              <ExternalLink size={14} />
+                              Ouvrir le lien
+                            </a>
+                          ) : null}
+                        </div>
+
+                        {canManageMeetingLink ? (
+                          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+                            <label className="flex-1">
+                              <span className="sr-only">Lien de reunion visio</span>
+                              <div className="flex items-center gap-2 rounded-xl border border-fuchsia-200 bg-white px-3 py-2 text-sm text-slate-700">
+                                <Link2 size={14} className="text-fuchsia-500" />
+                                <input
+                                  type="url"
+                                  aria-label="Lien de reunion visio"
+                                  placeholder="https://meet.google.com/..."
+                                  value={meetingLinkDrafts[apt.id] ?? apt.meetingLink ?? ''}
+                                  onChange={(e) =>
+                                    setMeetingLinkDrafts((prev) => ({
+                                      ...prev,
+                                      [apt.id]: e.target.value,
+                                    }))
+                                  }
+                                  className="w-full bg-transparent outline-none placeholder:text-slate-400"
+                                />
+                              </div>
+                            </label>
+                            <button
+                              type="button"
+                              disabled={savingMeetingId === apt.id}
+                              onClick={async () => {
+                                try {
+                                  setSavingMeetingId(apt.id);
+                                  const nextLink = (meetingLinkDrafts[apt.id] ?? apt.meetingLink ?? '').trim();
+                                  await updateAppointmentMeetingLink(apt.id, nextLink);
+                                  pushToast(nextLink ? 'Lien visio enregistre.' : 'Lien visio retire.', 'success');
+                                } catch (error) {
+                                  pushToast(error instanceof Error ? error.message : 'Enregistrement du lien impossible', 'error');
+                                } finally {
+                                  setSavingMeetingId(null);
+                                }
+                              }}
+                              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-fuchsia-600 px-4 text-sm font-bold text-white shadow-sm shadow-fuchsia-200 disabled:opacity-60"
+                            >
+                              {savingMeetingId === apt.id ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
+                              {savingMeetingId === apt.id ? 'Enregistrement...' : 'Enregistrer le lien'}
+                            </button>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
                   </div>
                 </div>
 
                 <div className="flex flex-col items-stretch gap-2 lg:min-w-[250px]">
                   {canManage && apt.status === 'Demande' ? (
                     <>
+                      {assignmentOptions[apt.id]?.length === 0 && !loadingAssignmentOptions[apt.id] ? (
+                        <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">
+                          Aucun medecin disponible sur ce creneau.
+                        </div>
+                      ) : null}
                       <select
                         value={assignment[apt.id] || ''}
                         onChange={(e) => setAssignment((prev) => ({ ...prev, [apt.id]: e.target.value }))}
                         aria-label="Selectionner un medecin"
                         className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700"
-                        disabled={loadingDoctors || assigningId === apt.id}
+                        disabled={Boolean(loadingAssignmentOptions[apt.id]) || assigningId === apt.id || (assignmentOptions[apt.id]?.length === 0 && !loadingAssignmentOptions[apt.id])}
                       >
-                        <option value="">{loadingDoctors ? 'Chargement...' : 'Choisir un medecin'}</option>
-                        {doctorOptions.map((d) => (
+                        <option value="">
+                          {loadingAssignmentOptions[apt.id]
+                            ? 'Recherche des medecins disponibles...'
+                            : assignmentOptions[apt.id]?.length
+                              ? 'Choisir un medecin disponible'
+                              : 'Aucun medecin disponible'}
+                        </option>
+                        {(assignmentOptions[apt.id] || []).map((d) => (
                           <option key={d.id} value={d.id}>
                             {d.label}
                           </option>
@@ -399,12 +553,13 @@ export default function Appointments() {
 
                       <button
                         onClick={async () => {
-                          const selectedId = assignment[apt.id] || doctorOptions[0]?.id || '';
+                          const availableOptions = assignmentOptions[apt.id] || [];
+                          const selectedId = assignment[apt.id] || availableOptions[0]?.id || '';
                           if (!selectedId) {
-                            pushToast('Selectionnez un medecin.', 'error');
+                            pushToast('Aucun medecin disponible pour ce creneau.', 'error');
                             return;
                           }
-                          const label = doctorOptions.find((d) => d.id === selectedId)?.label || 'Medecin';
+                          const label = availableOptions.find((d) => d.id === selectedId)?.label || 'Medecin';
                           try {
                             setAssigningId(apt.id);
                             await assignAppointment(apt.id, selectedId, label, 'Planifie');
@@ -415,7 +570,7 @@ export default function Appointments() {
                             setAssigningId(null);
                           }
                         }}
-                        disabled={assigningId === apt.id}
+                        disabled={assigningId === apt.id || Boolean(loadingAssignmentOptions[apt.id]) || (assignmentOptions[apt.id]?.length === 0 && !loadingAssignmentOptions[apt.id])}
                         className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-bold text-white shadow-sm shadow-primary/20 disabled:opacity-60"
                       >
                         {assigningId === apt.id ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle2 size={15} />}
@@ -509,7 +664,13 @@ export default function Appointments() {
                 className="input"
                 disabled={loadingDoctors}
               >
-                <option value="">{loadingDoctors ? 'Chargement des medecins...' : 'Selectionner un medecin'}</option>
+                <option value="">
+                  {loadingDoctors
+                    ? 'Recherche des medecins disponibles...'
+                    : doctorOptions.length
+                      ? 'Selectionner un medecin disponible'
+                      : 'Aucun medecin disponible'}
+                </option>
                 {doctorOptions.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.label}
@@ -538,6 +699,32 @@ export default function Appointments() {
               </div>
 
               <input value={newReason} onChange={(e) => setNewReason(e.target.value)} aria-label="Motif du rendez-vous" placeholder="Motif" className="input" />
+
+              <select
+                value={newConsultationMode}
+                onChange={(e) => setNewConsultationMode(e.target.value as 'presentiel' | 'visio')}
+                aria-label="Mode de consultation"
+                className="input"
+              >
+                <option value="presentiel">Consultation presentielle</option>
+                <option value="visio">Consultation en visio</option>
+              </select>
+
+              {newConsultationMode === 'visio' ? (
+                <input
+                  value={newMeetingLink}
+                  onChange={(e) => setNewMeetingLink(e.target.value)}
+                  aria-label="Lien de reunion visio"
+                  placeholder="Lien de reunion visio (optionnel)"
+                  className="input"
+                />
+              ) : null}
+
+              {canManage && !loadingDoctors && doctorOptions.length === 0 ? (
+                <div className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">
+                  Aucun medecin n est disponible sur ce creneau. Modifiez la date ou l heure.
+                </div>
+              ) : null}
             </div>
 
             <div className="flex justify-end gap-2 border-t border-slate-100 p-4">
@@ -547,7 +734,7 @@ export default function Appointments() {
               <button
                 onClick={async () => {
                   if (!newDoctorId || !newPatientId || !newDate || !newTime || !newReason.trim()) {
-                    pushToast('Medecin, patient, date, heure et motif requis.', 'error');
+                    pushToast('Medecin disponible, patient, date, heure et motif requis.', 'error');
                     return;
                   }
                   try {
@@ -560,14 +747,19 @@ export default function Appointments() {
                       time: newTime,
                       reason: newReason,
                       status: 'Planifie',
+                      consultationMode: newConsultationMode,
+                      meetingLink: newConsultationMode === 'visio' ? newMeetingLink : undefined,
                     });
                     pushToast('Rendez-vous cree.', 'success');
                     setShowCreateModal(false);
                     setNewReason('');
+                    setNewConsultationMode('presentiel');
+                    setNewMeetingLink('');
                   } catch (error) {
                     pushToast(error instanceof Error ? error.message : 'Creation RDV impossible', 'error');
                   }
                 }}
+                disabled={loadingDoctors || doctorOptions.length === 0}
                 className="rounded-lg bg-primary px-4 py-2 text-sm font-bold text-white"
               >
                 Creer

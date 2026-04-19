@@ -32,6 +32,8 @@ type CreatePatientInput = {
   sex?: string;
   allergies?: string;
   history?: string;
+  hospitalizations?: string;
+  labResults?: string;
 };
 
 type UpdatePatientInput = Partial<Omit<Patient, 'id'>>;
@@ -47,6 +49,8 @@ type CreateAppointmentInput = {
   symptoms?: string;
   concerns?: string;
   requestedBy?: string;
+  consultationMode?: Appointment['consultationMode'];
+  meetingLink?: string;
 };
 
 type RequestAppointmentInput = {
@@ -58,6 +62,7 @@ type RequestAppointmentInput = {
   objective: string;
   symptoms?: string;
   concerns?: string;
+  consultationMode?: Appointment['consultationMode'];
 };
 
 type AppDataContextType = {
@@ -83,6 +88,7 @@ type AppDataContextType = {
   requestAppointment: (input: RequestAppointmentInput) => Promise<void>;
   assignAppointment: (id: number, doctorId: string, doctorName: string, status?: Appointment['status']) => Promise<void>;
   setAppointmentStatus: (id: number, status: Appointment['status']) => Promise<void>;
+  updateAppointmentMeetingLink: (id: number, meetingLink: string) => Promise<void>;
   deleteAppointment: (id: number) => Promise<void>;
   sendMessage: (conversationId: number, text: string) => Promise<void>;
   replayNextPendingOp: () => Promise<PendingOp | null>;
@@ -205,6 +211,8 @@ function fromApiPatient(raw: any, idx: number): Patient {
     sex: raw?.sex || undefined,
     allergies: raw?.allergies || undefined,
     history: raw?.history || undefined,
+    hospitalizations: raw?.hospitalizations || undefined,
+    labResults: raw?.lab_results || undefined,
   };
 }
 
@@ -226,6 +234,8 @@ function toApiPatientPayload(
       blood_group: (input as any).blood || '',
       allergies: (input as any).allergies || '',
       history: (input as any).history || '',
+      hospitalizations: (input as any).hospitalizations || '',
+      lab_results: (input as any).labResults || '',
       is_active: (input as any).status ? (input as any).status === 'Actif' : true,
     };
   }
@@ -239,6 +249,8 @@ function toApiPatientPayload(
   if ((input as any).blood !== undefined) payload.blood_group = (input as any).blood || '';
   if ((input as any).allergies !== undefined) payload.allergies = (input as any).allergies || '';
   if ((input as any).history !== undefined) payload.history = (input as any).history || '';
+  if ((input as any).hospitalizations !== undefined) payload.hospitalizations = (input as any).hospitalizations || '';
+  if ((input as any).labResults !== undefined) payload.lab_results = (input as any).labResults || '';
   if ((input as any).status !== undefined) payload.is_active = (input as any).status === 'Actif';
   if ((input as any).is_active !== undefined) payload.is_active = Boolean((input as any).is_active);
   return payload;
@@ -275,7 +287,8 @@ function fromApiAppointment(raw: any): Appointment {
   if (doctorRaw.toLowerCase() === 'null' || doctorRaw.toLowerCase() === 'none') doctorRaw = '';
 
   let status: Appointment['status'] = 'Planifie';
-  if (apiStatus === 'confirme') status = 'Confirme';
+  if (apiStatus === 'demande') status = 'Demande';
+  else if (apiStatus === 'confirme') status = 'Confirme';
   else if (apiStatus === 'termine') status = 'Termine';
   else if (apiStatus === 'annule') status = 'Annule';
 
@@ -287,13 +300,19 @@ function fromApiAppointment(raw: any): Appointment {
   const symptoms = String(raw?.patient_symptoms || raw?.symptoms || '').trim() || undefined;
   const concerns = String(raw?.patient_concerns || raw?.concerns || '').trim() || undefined;
   const requester = String(raw?.requested_by_email || '').trim() || undefined;
+  const patientEmail = String(raw?.patient_email || raw?.requested_by_email || '').trim() || undefined;
+  const consultationMode =
+    String(raw?.consultation_mode || '').toLowerCase() === 'visio' ? 'visio' : 'presentiel';
+  const meetingLink = String(raw?.meeting_link || '').trim() || undefined;
+  const reminderDaySentAt = String(raw?.reminder_day_sent_at || '').trim() || undefined;
+  const reminderTwoHoursSentAt = String(raw?.reminder_two_hours_sent_at || '').trim() || undefined;
 
   return {
     id: Number(raw?.id || 0),
     date: date || undefined,
     time: hhmm || '00:00',
     patient: patientLabel,
-    patientEmail: requester,
+    patientEmail,
     doctor: doctorRaw || (source === 'patient' ? 'A attribuer' : 'Medecin non assigne'),
     reason: objective,
     status,
@@ -309,6 +328,10 @@ function fromApiAppointment(raw: any): Appointment {
     concerns,
     requestedBy: requester,
     source,
+    consultationMode,
+    meetingLink,
+    reminderDaySentAt,
+    reminderTwoHoursSentAt,
   };
 }
 
@@ -316,7 +339,7 @@ function toApiAppointmentStatus(status: Appointment['status']): string {
   if (status === 'Confirme') return 'confirme';
   if (status === 'Termine') return 'termine';
   if (status === 'Annule') return 'annule';
-  if (status === 'Demande') return 'planifie';
+  if (status === 'Demande') return 'demande';
   return 'planifie';
 }
 
@@ -575,6 +598,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           sex: input.sex,
           allergies: input.allergies?.trim(),
           history: input.history?.trim(),
+          hospitalizations: input.hospitalizations?.trim(),
+          labResults: input.labResults?.trim(),
         };
         setState((prev) => withAudit({ ...prev, patients: [newPatient, ...prev.patients] }, 'patient_create', newPatient.id, newPatient.name));
         return newPatient;
@@ -680,6 +705,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
             ends_at: endsAt,
             reason: input.reason.trim(),
             status: toApiAppointmentStatus(input.status || 'Planifie'),
+            consultation_mode: input.consultationMode || 'presentiel',
+            meeting_link: input.meetingLink || '',
           });
           const mapped = fromApiAppointment(raw as any);
           setState((prev) =>
@@ -713,6 +740,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           concerns: input.concerns,
           requestedBy: input.requestedBy,
           source: input.requestedBy ? 'patient' : 'staff',
+          consultationMode: input.consultationMode || 'presentiel',
+          meetingLink: input.meetingLink,
         };
         setState((prev) => withAudit({ ...prev, appointments: [created, ...prev.appointments] }, 'appointment_create', String(created.id), created.patient));
       },
@@ -732,6 +761,7 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
             objective: input.objective.trim(),
             symptoms: input.symptoms,
             concerns: input.concerns,
+            consultation_mode: input.consultationMode || 'presentiel',
           });
           const mapped = fromApiAppointment(raw as any);
           setState((prev) =>
@@ -770,6 +800,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           concerns: input.concerns,
           requestedBy: input.email,
           source: 'patient',
+          consultationMode: input.consultationMode || 'presentiel',
+          meetingLink: undefined,
         };
         setState((prev) =>
           withAudit({ ...prev, appointments: [created, ...prev.appointments] }, 'appointment_request', String(created.id), created.patient),
@@ -790,25 +822,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
             withAudit(
               {
                 ...prev,
-                appointments: sortAppointments(
-                  prev.appointments.map((a) =>
-                    a.id === id
-                      ? {
-                          ...a,
-                          date: mapped.date,
-                          time: mapped.time,
-                          patient: mapped.patient,
-                          patientEmail: mapped.patientEmail,
-                          doctor: doctorName || mapped.doctor,
-                          reason: mapped.reason,
-                          status: status || mapped.status,
-                          objective: mapped.objective,
-                          symptoms: mapped.symptoms,
-                          concerns: mapped.concerns,
-                          source: mapped.source,
-                        }
-                      : a,
-                  ),
+                appointments: prev.appointments.map((a) =>
+                  a.id === id ? { ...a, doctor: doctorName || mapped.doctor, status: status || mapped.status } : a,
                 ),
               },
               'appointment_assign',
@@ -827,7 +842,13 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           const updated = prev.appointments.map((a) => {
             if (a.id !== id) return a;
             const nextStatus = status || (a.status === 'Demande' ? 'Planifie' : a.status);
-            return { ...a, doctor: doctorName, status: nextStatus };
+            return {
+              ...a,
+              doctor: doctorName,
+              status: nextStatus,
+              consultationMode: a.consultationMode || 'presentiel',
+              meetingLink: a.meetingLink,
+            };
           });
           return withAudit({ ...prev, appointments: updated }, 'appointment_assign', String(id), doctorName);
         });
@@ -843,23 +864,7 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           const mapped = fromApiAppointment(updatedRaw as any);
           setState((prev) =>
             withAudit(
-              {
-                ...prev,
-                appointments: sortAppointments(
-                  prev.appointments.map((a) =>
-                    a.id === id
-                      ? {
-                          ...a,
-                          date: mapped.date,
-                          time: mapped.time,
-                          status: mapped.status,
-                          doctor: mapped.doctor,
-                          reason: mapped.reason,
-                        }
-                      : a,
-                  ),
-                ),
-              },
+              { ...prev, appointments: prev.appointments.map((a) => (a.id === id ? { ...a, status: mapped.status } : a)) },
               'appointment_status',
               String(id),
               status,
@@ -878,6 +883,66 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
             'appointment_status',
             String(id),
             status,
+          ),
+        );
+      },
+      updateAppointmentMeetingLink: async (id, meetingLink) => {
+        if (state.system.readOnlyMode) return Promise.reject(new Error('Mode lecture seule actif.'));
+        if (backendMode === 'api') {
+          const updatedRaw = await djangoApi.updateAppointmentMeetingLink(apiConfig, id, {
+            meeting_link: meetingLink.trim(),
+          });
+          const mapped = fromApiAppointment(updatedRaw as any);
+          setState((prev) =>
+            withAudit(
+              {
+                ...prev,
+                appointments: sortAppointments(
+                  prev.appointments.map((a) =>
+                    a.id === id
+                      ? {
+                          ...a,
+                          date: mapped.date,
+                          time: mapped.time,
+                          patient: mapped.patient,
+                          patientEmail: mapped.patientEmail,
+                          doctor: mapped.doctor,
+                          reason: mapped.reason,
+                          status: mapped.status,
+                          objective: mapped.objective,
+                          symptoms: mapped.symptoms,
+                          concerns: mapped.concerns,
+                          source: mapped.source,
+                          consultationMode: mapped.consultationMode,
+                          meetingLink: mapped.meetingLink,
+                        }
+                      : a,
+                  ),
+                ),
+              },
+              'appointment_meeting_link',
+              String(id),
+              meetingLink.trim() || 'cleared',
+            ),
+          );
+          try {
+            await refreshAppointments();
+          } catch {
+            // keep optimistic local state if resync fails temporarily
+          }
+          return;
+        }
+        setState((prev) =>
+          withAudit(
+            {
+              ...prev,
+              appointments: prev.appointments.map((a) =>
+                a.id === id ? { ...a, meetingLink: meetingLink.trim() || undefined } : a,
+              ),
+            },
+            'appointment_meeting_link',
+            String(id),
+            meetingLink.trim() || 'cleared',
           ),
         );
       },

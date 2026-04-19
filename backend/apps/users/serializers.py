@@ -122,6 +122,17 @@ class RegisterSerializer(serializers.ModelSerializer):
         model = User
         fields = ("id", "email", "first_name", "last_name", "role", "avatar", "password", "password_confirm")
 
+    def validate_role(self, value):
+        request = self.context.get("request")
+        if request and request.user and request.user.is_authenticated and getattr(request.user, "role", "") == User.Role.ADMIN:
+            return value
+
+        if value not in {User.Role.PATIENT, User.Role.MEDECIN}:
+            raise serializers.ValidationError(
+                "L inscription publique est reservee aux comptes patient et medecin."
+            )
+        return value
+
     def validate_email(self, value):
         normalized = value.strip().lower()
         if User.objects.filter(email=normalized).exists() or User.objects.filter(username=normalized).exists():

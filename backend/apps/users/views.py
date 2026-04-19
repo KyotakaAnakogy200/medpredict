@@ -1,7 +1,10 @@
+from datetime import datetime, timedelta
+
 import requests
 from django.conf import settings
 from django.core.mail import send_mail
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from rest_framework import status
 from rest_framework.parsers import FormParser, JSONParser, MultiPartParser
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -9,6 +12,8 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from apps.appointments.models import Appointment
+from apps.patients.services import ensure_patient_for_user
 from .models import User
 from .permissions import IsAdmin, IsSecretaireOrMedecinOrAdmin
 from .serializers import (
@@ -96,6 +101,8 @@ class RegisterView(APIView):
         if user.role == User.Role.MEDECIN:
             user.is_active = False
             user.save(update_fields=["is_active"])
+        elif user.role == User.Role.PATIENT:
+            ensure_patient_for_user(user)
 
         welcome_email_sent, welcome_email_status = send_welcome_email(user, raw_password)
 
@@ -178,6 +185,9 @@ class GoogleLoginView(APIView):
         if not user.is_active:
             return Response({"detail": "Compte inactif."}, status=status.HTTP_403_FORBIDDEN)
 
+        if user.role == User.Role.PATIENT:
+            ensure_patient_for_user(user)
+
         refresh = RefreshToken.for_user(user)
         return Response(
             {
@@ -213,6 +223,8 @@ class AdminUserListCreateView(APIView):
         serializer = RegisterSerializer(data=request.data, context={"request": request})
         serializer.is_valid(raise_exception=True)
         user = serializer.save()
+        if user.role == User.Role.PATIENT:
+            ensure_patient_for_user(user)
         raw_password = str(request.data.get("password", "")).strip()
         welcome_email_sent, welcome_email_status = send_welcome_email(user, raw_password)
         payload = MeSerializer(user, context={"request": request}).data
@@ -251,10 +263,43 @@ class MedecinListView(APIView):
     permission_classes = [IsSecretaireOrMedecinOrAdmin]
 
     def get(self, request):
-        medecins = (
-            User.objects.filter(role=User.Role.MEDECIN, is_active=True)
-            .order_by("first_name", "last_name", "email")
+        medecins = User.objects.filter(role=User.Role.MEDECIN, is_active=True).order_by(
+            "first_name", "last_name", "email"
         )
+
+        date_raw = str(request.query_params.get("date") or "").strip()
+        time_raw = str(request.query_params.get("time") or "").strip()
+        exclude_appointment_id = str(request.query_params.get("exclude_appointment_id") or "").strip()
+
+        if date_raw or time_raw:
+            if not date_raw or not time_raw:
+                return Response(
+                    {"detail": "date et time sont requis pour filtrer les medecins disponibles."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            try:
+                starts_at = datetime.strptime(f"{date_raw} {time_raw}", "%Y-%m-%d %H:%M")
+            except ValueError:
+                return Response(
+                    {"detail": "Format date/heure invalide. Utilisez YYYY-MM-DD et HH:MM."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            if timezone.is_naive(starts_at):
+                starts_at = timezone.make_aware(starts_at, timezone.get_current_timezone())
+            ends_at = starts_at + timedelta(minutes=30)
+
+            busy_qs = Appointment.objects.exclude(status=Appointment.Status.ANNULE).filter(
+                doctor__isnull=False,
+                starts_at__lt=ends_at,
+                ends_at__gt=starts_at,
+            )
+            if exclude_appointment_id.isdigit():
+                busy_qs = busy_qs.exclude(id=int(exclude_appointment_id))
+
+            busy_doctor_ids = busy_qs.values_list("doctor_id", flat=True)
+            medecins = medecins.exclude(id__in=busy_doctor_ids)
+
         payload = []
         for user in medecins:
             full_name = f"{user.first_name} {user.last_name}".strip()

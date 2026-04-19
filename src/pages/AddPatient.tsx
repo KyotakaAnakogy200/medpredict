@@ -16,6 +16,8 @@ type FormState = {
   sex: string;
   allergies: string;
   history: string;
+  hospitalizations: string;
+  labResults: string;
 };
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
@@ -30,6 +32,8 @@ const initialForm: FormState = {
   sex: '',
   allergies: '',
   history: '',
+  hospitalizations: '',
+  labResults: '',
 };
 
 function validate(form: FormState): FormErrors {
@@ -48,6 +52,8 @@ function validate(form: FormState): FormErrors {
 
   if (form.history.length > 1000) errors.history = 'Maximum 1000 caracteres.';
   if (form.allergies.length > 500) errors.allergies = 'Maximum 500 caracteres.';
+  if (form.hospitalizations.length > 1200) errors.hospitalizations = 'Maximum 1200 caracteres.';
+  if (form.labResults.length > 1200) errors.labResults = 'Maximum 1200 caracteres.';
   return errors;
 }
 
@@ -113,6 +119,8 @@ export default function AddPatient() {
         sex: parsed.sex ?? prev.sex,
         allergies: parsed.allergies ?? prev.allergies,
         history: parsed.history ?? prev.history,
+        hospitalizations: parsed.hospitalizations ?? prev.hospitalizations,
+        labResults: parsed.labResults ?? prev.labResults,
       }));
       setFeedback('Reference importee.');
       pushToast('Reference importee.', 'success');
@@ -202,6 +210,12 @@ export default function AddPatient() {
             </Field>
             <Field label="Antecedents medicaux" className="md:col-span-2" error={errors.history}>
               <textarea value={form.history} onChange={(e) => setField('history', e.target.value)} placeholder="Historique, chirurgies, pathologies chroniques..." className="input min-h-36" aria-label="Antecedents medicaux" />
+            </Field>
+            <Field label="Hospitalisations precedentes" className="md:col-span-2" error={errors.hospitalizations}>
+              <textarea value={form.hospitalizations} onChange={(e) => setField('hospitalizations', e.target.value)} placeholder="Dates, motifs, services, suites d hospitalisation..." className="input min-h-32" aria-label="Hospitalisations precedentes" />
+            </Field>
+            <Field label="Examens biologiques / resultats" className="md:col-span-2" error={errors.labResults}>
+              <textarea value={form.labResults} onChange={(e) => setField('labResults', e.target.value)} placeholder="NFS, CRP, glycémie, imagerie, observations importantes..." className="input min-h-32" aria-label="Examens biologiques et resultats" />
             </Field>
           </div>
         </section>

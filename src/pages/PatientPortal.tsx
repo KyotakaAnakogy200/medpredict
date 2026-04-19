@@ -42,6 +42,7 @@ export default function PatientPortal() {
 
   const [selectedDate, setSelectedDate] = useState(() => new Date().toISOString().slice(0, 10));
   const [selectedTime, setSelectedTime] = useState('');
+  const [consultationMode, setConsultationMode] = useState<'presentiel' | 'visio'>('presentiel');
   const [objective, setObjective] = useState('');
   const [symptoms, setSymptoms] = useState('');
   const [concerns, setConcerns] = useState('');
@@ -158,6 +159,7 @@ export default function PatientPortal() {
         objective,
         symptoms: symptoms.trim() || undefined,
         concerns: concerns.trim() || undefined,
+        consultationMode,
       });
 
       await refreshAvailability(selectedDate);
@@ -308,6 +310,38 @@ export default function PatientPortal() {
 
           <div className="mt-4 space-y-3">
             <div className="space-y-2">
+              <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Mode de consultation</label>
+              <div className="grid gap-2 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setConsultationMode('presentiel')}
+                  className={`rounded-xl border px-4 py-3 text-sm font-bold transition-all ${
+                    consultationMode === 'presentiel'
+                      ? 'border-primary bg-primary/10 text-primary'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  Consultation a l hopital
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConsultationMode('visio')}
+                  className={`rounded-xl border px-4 py-3 text-sm font-bold transition-all ${
+                    consultationMode === 'visio'
+                      ? 'border-primary bg-primary/10 text-primary'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  Consultation en visio
+                </button>
+              </div>
+              <p className="text-xs font-medium text-slate-500">
+                {consultationMode === 'visio'
+                  ? 'Le secretariat confirmera ce rendez-vous en visio et vous communiquera les informations de connexion.'
+                  : 'Le rendez-vous sera prepare comme consultation presentielle a l hopital.'}
+              </p>
+            </div>
+            <div className="space-y-2">
               <label className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Objectif du rendez-vous</label>
               <input value={objective} onChange={(e) => setObjective(e.target.value)} className="input" placeholder="Ex: controle general, douleurs thoraciques" />
             </div>
@@ -339,23 +373,12 @@ export default function PatientPortal() {
           className="space-y-6"
         >
           <div className="surface-card p-6">
-            <h4 className="text-sm font-extrabold text-slate-900">Presentation</h4>
-            <p className="mt-2 text-xs leading-relaxed text-slate-500">
-              MedPredict centralise accueil, consultations, ordonnances et suivi des patients dans un parcours simple et securise.
-            </p>
-            <div className="mt-4 space-y-2 text-xs font-semibold text-slate-600">
-              <p className="flex items-center gap-2"><MapPin size={14} /> Quartier Kip?, Conakry</p>
-              <p className="flex items-center gap-2"><Clock size={14} /> Ouvert 08:00 - 18:00</p>
+            <h4 className="text-sm font-extrabold text-slate-900">Informations pratiques</h4>
+            <div className="mt-3 space-y-3 text-xs font-semibold text-slate-600">
+              <p className="flex items-center gap-2"><MapPin size={14} /> Conakry, prise en charge sur rendez-vous</p>
+              <p className="flex items-center gap-2"><Clock size={14} /> Horaires d accueil: 08:00 - 18:00</p>
+              <p className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 text-emerald-500" /> Le secretariat confirme ensuite le praticien disponible pour votre creneau.</p>
             </div>
-          </div>
-
-          <div className="surface-card p-6">
-            <h4 className="text-sm font-extrabold text-slate-900">Processus</h4>
-            <ul className="mt-3 space-y-2 text-xs text-slate-600">
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 text-emerald-500" /> Vous soumettez votre demande avec symptomes.</li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 text-emerald-500" /> Le secretariat attribue le medecin adapte.</li>
-              <li className="flex items-start gap-2"><CheckCircle2 size={14} className="mt-0.5 text-emerald-500" /> Vous recevez le suivi et les documents necessaires.</li>
-            </ul>
           </div>
         </motion.aside>
       </div>
@@ -378,8 +401,27 @@ export default function PatientPortal() {
             myRequests.map((apt) => (
               <div key={apt.id} className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-extrabold text-slate-900">{apt.date || selectedDate} ? {apt.time}</p>
+                  <p className="text-sm font-extrabold text-slate-900">{apt.date || selectedDate} - {apt.time}</p>
                   <p className="text-xs font-medium text-slate-500">{apt.reason}</p>
+                  <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                    Mode: {apt.consultationMode === 'visio' ? 'Visio' : 'Presentiel'}
+                  </p>
+                  {apt.consultationMode === 'visio' ? (
+                    apt.meetingLink ? (
+                      <a
+                        href={apt.meetingLink}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-2 inline-flex items-center gap-2 rounded-xl border border-fuchsia-200 bg-fuchsia-50 px-3 py-2 text-[11px] font-bold text-fuchsia-700 hover:bg-fuchsia-100"
+                      >
+                        Rejoindre la consultation en visio
+                      </a>
+                    ) : (
+                      <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                        Le lien de visio vous sera communique des qu il sera prepare.
+                      </p>
+                    )
+                  ) : null}
                   {apt.doctor && apt.doctor !== 'A attribuer' ? (
                     <p className="mt-1 text-[11px] font-semibold text-slate-500">Medecin assigne: {apt.doctor}</p>
                   ) : null}

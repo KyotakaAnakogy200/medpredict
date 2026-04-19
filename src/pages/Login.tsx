@@ -18,6 +18,7 @@ export default function Login({
   const authModeEnv = import.meta.env.VITE_AUTH_MODE as BackendMode | undefined;
   const allowMockMode = (import.meta.env.VITE_ENABLE_MOCK_MODE as string | undefined) === '1';
   const backendMode: BackendMode = authModeEnv === 'mock' && allowMockMode ? 'mock' : 'api';
+  const showRoleSelector = backendMode === 'mock';
   const googleClientId = ((import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) || '').trim();
   const showGoogleButton = backendMode === 'api' && Boolean(googleEnabled && onGoogleLogin && googleClientId);
 
@@ -150,7 +151,11 @@ export default function Login({
           <div className="p-6 sm:p-8">
             <div className="mb-6">
               <h2 className="text-xl font-extrabold text-slate-900">Connexion securisee</h2>
-              <p className="mt-1 text-xs font-medium text-slate-500">Accedez a votre espace medecin, secretaire, administrateur ou patient.</p>
+              <p className="mt-1 text-xs font-medium text-slate-500">
+                {showRoleSelector
+                  ? 'Choisissez un role de demonstration puis connectez-vous.'
+                  : 'Saisissez vos identifiants. Votre role est detecte automatiquement apres connexion.'}
+              </p>
             </div>
 
             <form
@@ -184,15 +189,17 @@ export default function Login({
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <label className="ml-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Role</label>
-                <select value={role} onChange={(e) => setRole(e.target.value as UserRole)} className="input" aria-label="Role">
-                  <option value="admin">Admin</option>
-                  <option value="medecin">Medecin</option>
-                  <option value="secretaire">Secretaire</option>
-                  <option value="patient">Patient</option>
-                </select>
-              </div>
+              {showRoleSelector ? (
+                <div className="space-y-1.5">
+                  <label className="ml-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Role</label>
+                  <select value={role} onChange={(e) => setRole(e.target.value as UserRole)} className="input" aria-label="Role">
+                    <option value="admin">Admin</option>
+                    <option value="medecin">Medecin</option>
+                    <option value="secretaire">Secretaire</option>
+                    <option value="patient">Patient</option>
+                  </select>
+                </div>
+              ) : null}
 
               <div className="space-y-1.5">
                 <label className="ml-1 text-[10px] font-extrabold uppercase tracking-widest text-slate-400">Mot de passe</label>
@@ -243,10 +250,13 @@ export default function Login({
 
           <div className="border-t border-slate-100 bg-slate-50/80 px-5 py-4 sm:px-8">
             <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
-              <button type="button" className="flex items-center gap-1.5 text-slate-500 transition-colors hover:text-slate-700">
+              <a
+                href="mailto:pepemarcelloua@gmail.com"
+                className="flex items-center gap-1.5 text-slate-500 transition-colors hover:text-slate-700"
+              >
                 <Headphones size={15} />
                 Support
-              </button>
+              </a>
               <span className="text-slate-300">|</span>
               <Link to={ROUTES.patientResults} className="text-slate-600 hover:text-slate-800 hover:underline">
                 Resultats patient

@@ -2,15 +2,20 @@ from datetime import datetime, timedelta
 
 from django.utils import timezone
 from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.patients.services import ensure_patient_for_user
-from apps.users.permissions import IsAnyMedicalStaffReadOnlyOtherwiseSecretaireOrAdmin, IsPatient
+from apps.users.permissions import (
+    IsAnyMedicalStaffReadOnlyOtherwiseSecretaireOrAdmin,
+    IsPatient,
+    IsSecretaireOrMedecinOrAdmin,
+)
 
 from .models import Appointment
-from .serializers import AppointmentSerializer
+from .serializers import AppointmentMeetingLinkSerializer, AppointmentSerializer
 
 SLOT_START_HOUR = 8
 SLOT_END_HOUR = 18
@@ -42,6 +47,39 @@ class AppointmentViewSet(viewsets.ModelViewSet):
     queryset = Appointment.objects.select_related("patient", "doctor").all()
     serializer_class = AppointmentSerializer
     permission_classes = [IsAnyMedicalStaffReadOnlyOtherwiseSecretaireOrAdmin]
+
+    def get_queryset(self):
+        qs = Appointment.objects.select_related("patient", "doctor").all()
+        user = self.request.user
+        if not user or not user.is_authenticated:
+            return qs.none()
+        if user.role == "medecin":
+            return qs.filter(doctor=user)
+        return qs
+
+    @action(
+        detail=True,
+        methods=["patch"],
+        url_path="meeting-link",
+        permission_classes=[IsAuthenticated, IsSecretaireOrMedecinOrAdmin],
+    )
+    def meeting_link(self, request, pk=None):
+        appointment = self.get_object()
+        serializer = AppointmentMeetingLinkSerializer(data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+
+        if appointment.consultation_mode != Appointment.ConsultationMode.VISIO:
+            return Response(
+                {"detail": "Le lien visio est reserve aux rendez-vous en visio."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        appointment.meeting_link = serializer.validated_data.get("meeting_link", "").strip()
+        appointment.save(update_fields=["meeting_link"])
+        return Response(
+            AppointmentSerializer(appointment, context={"request": request}).data,
+            status=status.HTTP_200_OK,
+        )
 
 
 class AppointmentAvailabilityView(APIView):
@@ -89,10 +127,17 @@ class PatientAppointmentView(APIView):
         objective = str(request.data.get("objective") or "").strip()
         symptoms = str(request.data.get("symptoms") or "").strip()
         concerns = str(request.data.get("concerns") or "").strip()
+        consultation_mode = str(request.data.get("consultation_mode") or Appointment.ConsultationMode.PRESENTIEL).strip().lower()
 
         if not date_raw or not time_raw or not objective:
             return Response(
                 {"detail": "date, time et objective sont requis."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if consultation_mode not in {Appointment.ConsultationMode.PRESENTIEL, Appointment.ConsultationMode.VISIO}:
+            return Response(
+                {"detail": "Le mode de consultation doit etre presentiel ou visio."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -121,11 +166,12 @@ class PatientAppointmentView(APIView):
             starts_at=starts_at,
             ends_at=ends_at,
             reason=objective,
-            status=Appointment.Status.PLANIFIE,
+            status=Appointment.Status.DEMANDE,
             source=Appointment.Source.PATIENT,
             requested_by_email=request.user.email or patient.email or "",
             patient_symptoms=symptoms,
             patient_concerns=concerns,
+            consultation_mode=consultation_mode,
             notes="",
         )
 

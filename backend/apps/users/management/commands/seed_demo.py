@@ -14,8 +14,8 @@ class Command(BaseCommand):
     help = "Seed demo data for MedPredict (users, patients, appointments, consultations, prescriptions)."
 
     def handle(self, *args, **options):
-        self._seed_users()
-        patients = self._seed_patients()
+        users_by_email = self._seed_users()
+        patients = self._seed_patients(users_by_email)
         self._seed_appointments(patients)
         self._seed_consultations(patients)
         self.stdout.write(self.style.SUCCESS("Demo data seeded successfully."))
@@ -25,7 +25,11 @@ class Command(BaseCommand):
             ("admin@medpredict.local", "Admin123!", User.Role.ADMIN, "Mamadou", "Diallo"),
             ("medecin@medpredict.local", "Medecin123!", User.Role.MEDECIN, "Fatoumata", "Sylla"),
             ("secretaire@medpredict.local", "Secretaire123!", User.Role.SECRETAIRE, "Aissatou", "Camara"),
+            ("marcel.loua@example.com", "Patient123!", User.Role.PATIENT, "Marcel", "Loua"),
+            ("yves.haba@example.com", "Patient123!", User.Role.PATIENT, "Yves", "Haba"),
+            ("adelle.loua@example.com", "Patient123!", User.Role.PATIENT, "Adelle", "Loua"),
         ]
+        users_by_email = {}
         for email, password, role, first_name, last_name in users:
             user, created = User.objects.get_or_create(
                 username=email,
@@ -40,10 +44,13 @@ class Command(BaseCommand):
             user.role = role
             user.first_name = first_name
             user.last_name = last_name
+            user.is_active = True
             user.set_password(password)
             user.save()
+            users_by_email[email.lower()] = user
+        return users_by_email
 
-    def _seed_patients(self):
+    def _seed_patients(self, users_by_email):
         payloads = [
             ("MP-10001", "Marcel", "Loua", "marcel.loua@example.com", "+224620111111", "A+", "Asthme"),
             ("MP-10002", "Yves", "Haba", "yves.haba@example.com", "+224621222222", "O+", "Diabete type 2"),
@@ -62,6 +69,14 @@ class Command(BaseCommand):
                     "history": history,
                 },
             )
+            patient.first_name = first_name
+            patient.last_name = last_name
+            patient.email = email
+            patient.phone = phone
+            patient.blood_group = blood_group
+            patient.history = history
+            patient.user = users_by_email.get(email.lower())
+            patient.save()
             patients.append(patient)
         return patients
 

@@ -19,6 +19,8 @@ class Patient(models.Model):
     blood_group = models.CharField(max_length=10, blank=True)
     allergies = models.TextField(blank=True)
     history = models.TextField(blank=True)
+    hospitalizations = models.TextField(blank=True)
+    lab_results = models.TextField(blank=True)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

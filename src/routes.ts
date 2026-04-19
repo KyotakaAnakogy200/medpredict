@@ -8,6 +8,7 @@ export const ROUTES = {
   profile: '/profile',
   patients: '/patients',
   addPatient: '/patients/add',
+  patientRecord: '/patients/:patientId/record',
   appointments: '/appointments',
   consultation: '/consultation',
   aiExplainability: '/ai-explainability',
@@ -22,3 +23,7 @@ export const ROUTES = {
 } as const;
 
 export type RoutePath = (typeof ROUTES)[keyof typeof ROUTES];
+
+export function patientRecordPath(patientId: string) {
+  return `/patients/${encodeURIComponent(patientId)}/record`;
+}

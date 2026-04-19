@@ -6,6 +6,7 @@ from .models import Appointment
 
 class AppointmentSerializer(serializers.ModelSerializer):
     patient_name = serializers.CharField(source="patient.__str__", read_only=True)
+    patient_email = serializers.EmailField(source="patient.email", read_only=True)
     doctor_name = serializers.SerializerMethodField()
 
     class Meta:
@@ -14,6 +15,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "id",
             "patient",
             "patient_name",
+            "patient_email",
             "doctor",
             "doctor_name",
             "starts_at",
@@ -25,6 +27,10 @@ class AppointmentSerializer(serializers.ModelSerializer):
             "requested_by_email",
             "patient_symptoms",
             "patient_concerns",
+            "consultation_mode",
+            "meeting_link",
+            "reminder_day_sent_at",
+            "reminder_two_hours_sent_at",
             "created_at",
         )
         read_only_fields = ("created_at",)
@@ -41,11 +47,20 @@ class AppointmentSerializer(serializers.ModelSerializer):
         starts_at = attrs.get("starts_at", getattr(self.instance, "starts_at", None))
         ends_at = attrs.get("ends_at", getattr(self.instance, "ends_at", None))
         source = attrs.get("source", getattr(self.instance, "source", Appointment.Source.STAFF))
+        consultation_mode = attrs.get(
+            "consultation_mode",
+            getattr(self.instance, "consultation_mode", Appointment.ConsultationMode.PRESENTIEL),
+        )
 
         if starts_at and ends_at and starts_at >= ends_at:
             raise serializers.ValidationError("La fin doit etre apres le debut du rendez-vous.")
 
+        if consultation_mode != Appointment.ConsultationMode.VISIO:
+            attrs["meeting_link"] = ""
+
         is_patient_request = source == Appointment.Source.PATIENT
+        if is_patient_request and doctor is None:
+            attrs["status"] = Appointment.Status.DEMANDE
 
         if doctor is None and not is_patient_request:
             User = get_user_model()
@@ -76,3 +91,7 @@ class AppointmentSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Conflit horaire detecte pour ce medecin.")
 
         return attrs
+
+
+class AppointmentMeetingLinkSerializer(serializers.Serializer):
+    meeting_link = serializers.URLField(required=False, allow_blank=True)

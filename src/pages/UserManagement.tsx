@@ -1,4 +1,4 @@
-import { Search, UserPlus, ShieldCheck, Edit2, Lock, Ban, ChevronDown, Mail, X, Trash2, Users, FilterX } from 'lucide-react';
+import { Search, UserPlus, Edit2, Lock, Ban, ChevronDown, X, Trash2, Users, FilterX } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useAppData } from '../data/appData';
 import { useToast } from '../ui/toast';
@@ -14,12 +14,12 @@ type StaffUser = {
   lastName: string;
   email: string;
   avatarUrl?: string;
-  role: 'Medecin' | 'Administrateur' | 'Secretaire' | 'Infirmier';
+  role: 'Medecin' | 'Administrateur' | 'Secretaire';
   dept: string;
   lastSeen: string;
   status: StaffStatus;
   initials: string;
-  tone: 'blue' | 'violet' | 'orange' | 'teal';
+  tone: 'blue' | 'violet' | 'orange';
 };
 
 const baseUsers: StaffUser[] = [
@@ -27,31 +27,24 @@ const baseUsers: StaffUser[] = [
   { id: 'mock-2', name: 'Mamadou Diallo', firstName: 'Mamadou', lastName: 'Diallo', email: 'mamadou.diallo@medpredict.com', role: 'Administrateur', dept: 'IT & Securite', lastSeen: 'Il y a 1h', status: 'Actif', initials: 'MD', tone: 'violet' },
   { id: 'mock-3', name: 'Bureau Accueil Conakry', firstName: 'Bureau', lastName: 'Conakry', email: 'accueil@medpredict.com', role: 'Secretaire', dept: 'Accueil', lastSeen: 'Hier', status: 'Hors ligne', initials: 'AC', tone: 'orange' },
   { id: 'mock-4', name: 'Dr. Mamadou Bah', firstName: 'Mamadou', lastName: 'Bah', email: 'mamadou.bah@medpredict.com', role: 'Medecin', dept: 'Neurologie', lastSeen: 'Il y a 3 jours', status: 'Inactif', initials: 'MB', tone: 'blue' },
-  { id: 'mock-5', name: 'Aissatou Camara', firstName: 'Aissatou', lastName: 'Camara', email: 'aissatou.camara@medpredict.com', role: 'Infirmier', dept: 'Urgences', lastSeen: 'Il y a 10 min', status: 'Actif', initials: 'AC', tone: 'teal' },
 ];
 
 const roleTone: Record<StaffUser['role'], string> = {
   Medecin: 'bg-blue-50 text-blue-700',
   Administrateur: 'bg-violet-50 text-violet-700',
   Secretaire: 'bg-orange-50 text-orange-700',
-  Infirmier: 'bg-teal-50 text-teal-700',
 };
 
 const initialsTone: Record<StaffUser['tone'], string> = {
   blue: 'bg-blue-100 text-blue-700',
   violet: 'bg-violet-100 text-violet-700',
   orange: 'bg-orange-100 text-orange-700',
-  teal: 'bg-teal-100 text-teal-700',
 };
 
 function toApiRole(role: StaffUser['role']): 'admin' | 'medecin' | 'secretaire' {
   if (role === 'Administrateur') return 'admin';
   if (role === 'Secretaire') return 'secretaire';
   return 'medecin';
-}
-
-function toUiRole(role: 'Medecin' | 'Administrateur' | 'Secretaire' | 'Infirmier') {
-  return role === 'Infirmier' ? 'Medecin' : role;
 }
 
 function mapApiRole(role: AdminUserRecord['role']): StaffUser['role'] {
@@ -224,7 +217,7 @@ export default function UserManagement() {
     setEditFirstName(user.firstName || '');
     setEditLastName(user.lastName || '');
     setEditEmail(user.email);
-    setEditRole(toUiRole(user.role));
+    setEditRole(user.role);
     setEditStatus(user.status === 'Actif' ? 'Actif' : 'Inactif');
     setEditPassword('');
     setEditAvatarFile(null);
@@ -242,8 +235,8 @@ export default function UserManagement() {
         return {
           ...next,
           name: `${role === 'Medecin' ? 'Dr. ' : ''}${fullName}`.trim(),
-          dept: role === 'Administrateur' ? 'Administration' : role === 'Secretaire' ? 'Accueil' : role === 'Infirmier' ? 'Urgences' : 'Medecine generale',
-          tone: role === 'Administrateur' ? 'violet' : role === 'Secretaire' ? 'orange' : role === 'Infirmier' ? 'teal' : 'blue',
+          dept: role === 'Administrateur' ? 'Administration' : role === 'Secretaire' ? 'Accueil' : 'Medecine generale',
+          tone: role === 'Administrateur' ? 'violet' : role === 'Secretaire' ? 'orange' : 'blue',
           initials: `${(next.firstName || next.email).charAt(0)}${(next.lastName || next.email).charAt(0)}`.toUpperCase(),
         };
       }),
@@ -270,7 +263,7 @@ export default function UserManagement() {
 
   const handleRotateRole = async (user: StaffUser) => {
     const sequence: Array<'Medecin' | 'Secretaire' | 'Administrateur'> = ['Medecin', 'Secretaire', 'Administrateur'];
-    const current = toUiRole(user.role);
+    const current = user.role;
     const nextRole = sequence[(sequence.indexOf(current) + 1) % sequence.length];
     try {
       if (backendMode === 'api') {
@@ -382,6 +375,8 @@ export default function UserManagement() {
   const activeCount = filtered.filter((u) => u.status === 'Actif').length;
   const inactiveCount = filtered.filter((u) => u.status !== 'Actif').length;
   const totalCount = users.length;
+  const medecinCount = users.filter((u) => u.role === 'Medecin').length;
+  const secretaireCount = users.filter((u) => u.role === 'Secretaire').length;
   const hasActiveFilters = Boolean(search.trim()) || roleFilter !== 'Tous' || statusFilter !== 'Tous';
   const sessionLabel = token ? 'Session connectee' : 'Session locale';
   const newAvatarInitials = `${(newFirstName || newEmail || 'U').charAt(0)}${(newLastName || newEmail || 'U').charAt(0)}`.toUpperCase();
@@ -393,7 +388,7 @@ export default function UserManagement() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">Gestion Utilisateurs</h1>
-          <p className="text-sm text-slate-500 font-medium mt-1">Roles, acces et suivi operationnel de l equipe.</p>
+          <p className="text-sm text-slate-500 font-medium mt-1">Gestion des comptes, activations et acces de l equipe hospitaliere.</p>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] font-bold">
             <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2.5 py-1 text-slate-600">
               <Users size={12} />
@@ -403,13 +398,6 @@ export default function UserManagement() {
           </div>
         </div>
         <div className="w-full md:w-auto grid sm:flex gap-3">
-          <button
-            onClick={() => pushToast(readOnlyMode ? 'Mode lecture seule actif.' : 'Parametres de permissions ouverts.', 'info')}
-            className="flex items-center justify-center gap-2 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 px-5 py-3 rounded-xl shadow-sm transition-all font-bold text-sm"
-          >
-            <ShieldCheck size={18} />
-            Gerer les permissions
-          </button>
           <button
             onClick={openCreateModal}
             className="flex items-center justify-center gap-2 bg-primary hover:bg-blue-600 text-white px-5 py-3 rounded-xl shadow-lg shadow-primary/20 transition-all font-bold text-sm"
@@ -427,17 +415,17 @@ export default function UserManagement() {
           <p className="text-[11px] text-slate-500 font-semibold mt-1">Sur {totalCount} comptes</p>
         </article>
         <article className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Actifs</p>
-          <p className="text-2xl font-extrabold text-emerald-600 mt-1">{activeCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Medecins</p>
+          <p className="text-2xl font-extrabold text-blue-600 mt-1">{medecinCount}</p>
         </article>
         <article className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Inactifs / Hors ligne</p>
-          <p className="text-2xl font-extrabold text-amber-600 mt-1">{inactiveCount}</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Secretaires</p>
+          <p className="text-2xl font-extrabold text-orange-600 mt-1">{secretaireCount}</p>
         </article>
         <article className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Contexte systeme</p>
-          <p className="text-sm font-bold text-slate-700 mt-1">{patients.length} patients</p>
-          <p className="text-[11px] text-slate-500 font-semibold mt-1">{pendingOps.length} ops en file</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Activation / charge</p>
+          <p className="text-sm font-bold text-slate-700 mt-1">{activeCount} actifs, {inactiveCount} a revoir</p>
+          <p className="text-[11px] text-slate-500 font-semibold mt-1">{patients.length} patients relies au systeme</p>
         </article>
       </div>
 
@@ -466,7 +454,6 @@ export default function UserManagement() {
                 <option value="Medecin">Medecin</option>
                 <option value="Administrateur">Administrateur</option>
                 <option value="Secretaire">Secretaire</option>
-                <option value="Infirmier">Infirmier</option>
               </select>
               <ChevronDown size={14} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             </div>
@@ -612,23 +599,6 @@ export default function UserManagement() {
             </tbody>
           </table>
         </div>
-      </div>
-
-      <div className="bg-gradient-to-r from-primary to-blue-500 rounded-3xl p-5 sm:p-8 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-5 shadow-xl shadow-primary/10">
-        <div className="flex items-start gap-4 sm:gap-6">
-          <div className="bg-white/20 p-3 sm:p-4 rounded-2xl hidden sm:block">
-            <Mail size={28} />
-          </div>
-          <div>
-            <h3 className="font-extrabold text-lg sm:text-xl">Invitations en attente</h3>
-            <p className="text-blue-100 text-sm mt-2 max-w-lg font-medium leading-relaxed">
-              3 invitations utilisateurs n ont pas encore ete acceptees.
-            </p>
-          </div>
-        </div>
-        <button onClick={() => pushToast('Relance envoyee aux invites.', 'success')} className="w-full md:w-auto whitespace-nowrap bg-white text-primary px-6 py-3 rounded-xl text-sm font-extrabold shadow-lg hover:bg-blue-50 transition-all active:scale-95">
-          Gerer les invitations
-        </button>
       </div>
 
       {showEditModal && editingUser && (

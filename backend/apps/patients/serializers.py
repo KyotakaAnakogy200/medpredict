@@ -22,6 +22,8 @@ class PatientSerializer(serializers.ModelSerializer):
             "blood_group",
             "allergies",
             "history",
+            "hospitalizations",
+            "lab_results",
             "is_active",
             "created_at",
             "updated_at",
