@@ -8,6 +8,11 @@ import { ToastProvider } from './ui/toast';
 import { forceClearSession, useSessionStore, type UserRole } from './stores/sessionStore';
 import { djangoApi } from './services/djangoApi';
 
+type RegisterResult = {
+  status: 'logged_in' | 'pending_approval';
+  message?: string;
+};
+
 const Layout = lazy(() => import('./components/Layout'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Patients = lazy(() => import('./pages/Patients'));
@@ -212,13 +217,13 @@ export default function App() {
     passwordConfirm: string;
     backendMode: 'mock' | 'api';
     avatarFile?: File | null;
-  }) => {
+  }): Promise<RegisterResult> => {
     if (password !== passwordConfirm) {
       throw new Error('Les mots de passe ne correspondent pas.');
     }
     if (backendMode === 'mock') {
       login({ email, role: localRole, backendMode: 'mock', firstName, lastName });
-      return;
+      return { status: 'logged_in' };
     }
     const baseUrl = (import.meta.env.VITE_API_BASE_URL as string) || 'http://localhost:8000';
     const normalizedEmail = email.trim().toLowerCase();
@@ -248,7 +253,10 @@ export default function App() {
     }
 
     if (registerResult.requires_admin_approval) {
-      throw new Error(registerResult.detail || 'Compte medecin cree. En attente de validation admin avant acces.');
+      return {
+        status: 'pending_approval',
+        message: registerResult.detail || 'Compte medecin cree. En attente de validation admin avant acces.',
+      };
     }
 
     const jwt = await djangoApi.obtainToken(
@@ -269,6 +277,7 @@ export default function App() {
       lastName: me.last_name || lastName,
       avatarUrl: me.avatar_url || '',
     });
+    return { status: 'logged_in' };
   };
 
   const storageScope = backendMode === 'mock' ? 'shared' : email;

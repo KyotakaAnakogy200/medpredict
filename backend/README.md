@@ -13,6 +13,11 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
+Important:
+- PostgreSQL doit etre demarre avant `python manage.py runserver`.
+- Le frontend React doit aussi etre lance depuis la racine du projet avec `npm run dev`.
+- Le microservice IA se lance depuis `ai-service` avec `python app.py`.
+
 ## Setup local (Linux/macOS)
 ```bash
 cd backend

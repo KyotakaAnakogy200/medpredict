@@ -13,11 +13,39 @@ docker-compose up --build
 ```
 
 Services:
-- Frontend React: `http://localhost:5173`
+- Frontend React: `http://localhost:3000`
 - Backend Django: `http://localhost:8000`
 - Swagger API: `http://localhost:8000/api/docs/`
-- IA Flask: `http://localhost:8001/health`
+- IA Flask: `http://localhost:5001/health`
 - PostgreSQL: `localhost:5432`
+
+## Demarrage local recommande (sans Docker)
+Ouvrir 3 terminaux:
+
+Terminal 1 - Backend Django
+```powershell
+cd "C:\ISGA 2CI\PROJET FIN D'ANNEE 2026\medpredict\backend"
+.\.venv\Scripts\Activate.ps1
+python manage.py migrate
+python manage.py seed_demo
+python manage.py runserver
+```
+
+Terminal 2 - Frontend React
+```powershell
+cd "C:\ISGA 2CI\PROJET FIN D'ANNEE 2026\medpredict"
+npm install
+npm run dev
+```
+
+Terminal 3 - Microservice IA
+```powershell
+cd "C:\ISGA 2CI\PROJET FIN D'ANNEE 2026\medpredict\ai-service"
+.\.venv\Scripts\Activate.ps1
+python app.py
+```
+
+Ensuite ouvrir `http://localhost:3000`.
 
 ## Comptes demo
 Execute apres migrations backend:

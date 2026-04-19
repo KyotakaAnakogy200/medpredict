@@ -247,6 +247,41 @@ function buildQuery(params?: Record<string, string | number | undefined | null>)
   return query ? `?${query}` : '';
 }
 
+function unavailableApiMessage(baseUrl: string) {
+  return `Connexion impossible au backend (${baseUrl}). Verifiez que Django est lance sur le port 8000.`;
+}
+
+function extractErrorMessage(payload: unknown): string | null {
+  if (!payload || typeof payload !== 'object') return null;
+
+  const detail = (payload as { detail?: unknown }).detail;
+  if (typeof detail === 'string' && detail.trim()) return detail.trim();
+
+  const message = (payload as { message?: unknown }).message;
+  if (typeof message === 'string' && message.trim()) return message.trim();
+
+  for (const value of Object.values(payload as Record<string, unknown>)) {
+    if (typeof value === 'string' && value.trim()) return value.trim();
+    if (Array.isArray(value) && typeof value[0] === 'string' && value[0].trim()) {
+      return value[0].trim();
+    }
+  }
+
+  return null;
+}
+
+async function readErrorMessage(res: Response): Promise<string> {
+  const text = await res.text();
+  if (!text) return res.statusText || 'Erreur API';
+
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    return extractErrorMessage(parsed) || text;
+  } catch {
+    return text;
+  }
+}
+
 function clearSessionAfterUnauthorized() {
   // Keep navigation in SPA mode to avoid hard reload loops on the login screen.
   forceClearSession();
@@ -273,16 +308,26 @@ async function request<T>(config: ApiConfig, path: string, init?: RequestInit): 
     fetch(`${config.baseUrl}${path}`, { ...init, headers: withAuthHeader(accessToken) });
 
   let accessToken = config.token || useSessionStore.getState().token;
-  let res = await fetchWithToken(accessToken);
+  let res: Response;
+  try {
+    res = await fetchWithToken(accessToken);
+  } catch {
+    throw new Error(unavailableApiMessage(config.baseUrl));
+  }
 
   if (res.status === 401 && !isAuthBootstrapPath) {
     const refreshToken = config.refreshToken || useSessionStore.getState().refreshToken;
     if (refreshToken) {
-      const refreshRes = await fetch(`${config.baseUrl}/api/auth/token/refresh/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refresh: refreshToken }),
-      });
+      let refreshRes: Response;
+      try {
+        refreshRes = await fetch(`${config.baseUrl}/api/auth/token/refresh/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh: refreshToken }),
+        });
+      } catch {
+        throw new Error(unavailableApiMessage(config.baseUrl));
+      }
       if (refreshRes.ok) {
         const refreshData = (await refreshRes.json()) as { access?: string; refresh?: string };
         if (refreshData.access) {
@@ -290,7 +335,11 @@ async function request<T>(config: ApiConfig, path: string, init?: RequestInit): 
           const newRefresh = refreshData.refresh || refreshToken;
           useSessionStore.getState().setTokens({ token: newAccess, refreshToken: newRefresh });
           accessToken = newAccess;
-          res = await fetchWithToken(accessToken);
+          try {
+            res = await fetchWithToken(accessToken);
+          } catch {
+            throw new Error(unavailableApiMessage(config.baseUrl));
+          }
         }
       } else {
         clearSessionAfterUnauthorized();
@@ -307,8 +356,8 @@ async function request<T>(config: ApiConfig, path: string, init?: RequestInit): 
       }
       throw new Error('Session expiree. Reconnectez-vous.');
     }
-    const text = await res.text();
-    throw new Error(`API ${res.status}: ${text || res.statusText}`);
+    const message = await readErrorMessage(res);
+    throw new Error(message);
   }
   if (res.status === 204) return {} as T;
   return (await res.json()) as T;
@@ -329,16 +378,26 @@ async function requestBlob(config: ApiConfig, path: string, init?: RequestInit):
     fetch(`${config.baseUrl}${path}`, { ...init, headers: withAuthHeader(accessToken) });
 
   let accessToken = config.token || useSessionStore.getState().token;
-  let res = await fetchWithToken(accessToken);
+  let res: Response;
+  try {
+    res = await fetchWithToken(accessToken);
+  } catch {
+    throw new Error(unavailableApiMessage(config.baseUrl));
+  }
 
   if (res.status === 401) {
     const refreshToken = config.refreshToken || useSessionStore.getState().refreshToken;
     if (refreshToken) {
-      const refreshRes = await fetch(`${config.baseUrl}/api/auth/token/refresh/`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ refresh: refreshToken }),
-      });
+      let refreshRes: Response;
+      try {
+        refreshRes = await fetch(`${config.baseUrl}/api/auth/token/refresh/`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh: refreshToken }),
+        });
+      } catch {
+        throw new Error(unavailableApiMessage(config.baseUrl));
+      }
       if (refreshRes.ok) {
         const refreshData = (await refreshRes.json()) as { access?: string; refresh?: string };
         if (refreshData.access) {
@@ -346,7 +405,11 @@ async function requestBlob(config: ApiConfig, path: string, init?: RequestInit):
           const newRefresh = refreshData.refresh || refreshToken;
           useSessionStore.getState().setTokens({ token: newAccess, refreshToken: newRefresh });
           accessToken = newAccess;
-          res = await fetchWithToken(accessToken);
+          try {
+            res = await fetchWithToken(accessToken);
+          } catch {
+            throw new Error(unavailableApiMessage(config.baseUrl));
+          }
         }
       } else {
         clearSessionAfterUnauthorized();
@@ -363,8 +426,8 @@ async function requestBlob(config: ApiConfig, path: string, init?: RequestInit):
       }
       throw new Error('Session expiree. Reconnectez-vous.');
     }
-    const text = await res.text();
-    throw new Error(`API ${res.status}: ${text || res.statusText}`);
+    const message = await readErrorMessage(res);
+    throw new Error(message);
   }
   return res.blob();
 }
@@ -375,7 +438,12 @@ async function requestPublic<T>(config: ApiConfig, path: string, init?: RequestI
   const isAuthBootstrapPath = path.startsWith('/api/auth/token/') || path.startsWith('/api/auth/register/') || path.startsWith('/api/auth/google/');
   if (!isFormDataBody) headers.set('Content-Type', 'application/json');
 
-  const res = await fetch(`${config.baseUrl}${path}`, { ...init, headers });
+  let res: Response;
+  try {
+    res = await fetch(`${config.baseUrl}${path}`, { ...init, headers });
+  } catch {
+    throw new Error(unavailableApiMessage(config.baseUrl));
+  }
   if (!res.ok) {
     if (res.status === 401) {
       if (isAuthBootstrapPath) {
@@ -383,8 +451,8 @@ async function requestPublic<T>(config: ApiConfig, path: string, init?: RequestI
       }
       throw new Error('Session expiree. Reconnectez-vous.');
     }
-    const text = await res.text();
-    throw new Error(`API ${res.status}: ${text || res.statusText}`);
+    const message = await readErrorMessage(res);
+    throw new Error(message);
   }
   if (res.status === 204) return {} as T;
   return (await res.json()) as T;

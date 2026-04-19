@@ -20,7 +20,7 @@ export default function Register({
     passwordConfirm: string;
     backendMode: BackendMode;
     avatarFile?: File | null;
-  }) => Promise<void>;
+  }) => Promise<{ status: 'logged_in' | 'pending_approval'; message?: string }>;
   onGoogleLogin?: (idToken: string) => Promise<void>;
   googleEnabled?: boolean;
 }) {
@@ -42,6 +42,7 @@ export default function Register({
   const [avatarPreview, setAvatarPreview] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [googleLoading, setGoogleLoading] = useState(false);
   const [googleError, setGoogleError] = useState('');
   const googleButtonRef = useRef<HTMLDivElement | null>(null);
@@ -178,9 +179,10 @@ export default function Register({
               onSubmit={async (e) => {
                 e.preventDefault();
                 setError('');
+                setSuccess('');
                 setLoading(true);
                 try {
-                  await onRegister({
+                  const result = await onRegister({
                     email,
                     firstName,
                     lastName,
@@ -190,6 +192,12 @@ export default function Register({
                     backendMode,
                     avatarFile,
                   });
+                  if (result.status === 'pending_approval') {
+                    setSuccess(
+                      result.message ||
+                        'Compte medecin cree avec succes. Un administrateur doit maintenant l activer avant votre premiere connexion.',
+                    );
+                  }
                 } catch (err) {
                   setError(err instanceof Error ? err.message : 'Inscription impossible');
                 } finally {
@@ -358,6 +366,7 @@ export default function Register({
                 {loading ? 'Creation...' : 'S inscrire'}
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </button>
+              {success ? <p className="text-xs font-semibold text-emerald-700">{success}</p> : null}
               {error ? <p className="text-xs font-semibold text-rose-600">{error}</p> : null}
               {googleError ? <p className="text-xs font-semibold text-rose-600">{googleError}</p> : null}
             </form>

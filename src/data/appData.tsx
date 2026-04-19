@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   exportAppStateJson,
   exportEncryptedAppState,
@@ -64,6 +64,7 @@ type AppDataContextType = {
   patients: Patient[];
   selectedPatient: Patient | null;
   appointments: Appointment[];
+  refreshAppointments: () => Promise<void>;
   conversations: Conversation[];
   messages: ChatMessage[];
   auditLogs: AuditEntry[];
@@ -117,12 +118,72 @@ function nowIso() {
   return new Date().toISOString();
 }
 
+function pad2(value: number) {
+  return String(value).padStart(2, '0');
+}
+
+function formatLocalDate(date: Date) {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+function formatLocalTime(date: Date) {
+  return `${pad2(date.getHours())}:${pad2(date.getMinutes())}`;
+}
+
 function sleep(ms: number) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
+function apiCacheKey(scope?: string) {
+  const safeScope = (scope || 'default').replace(/\s+/g, '_');
+  return `medpredict.api.cache.${safeScope}`;
+}
+
+function loadApiCache(scope?: string): { patients: Patient[]; appointments: Appointment[] } | null {
+  try {
+    const raw = localStorage.getItem(apiCacheKey(scope));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { patients?: Patient[]; appointments?: Appointment[] };
+    if (!parsed || (!parsed.patients && !parsed.appointments)) return null;
+    return {
+      patients: Array.isArray(parsed.patients) ? parsed.patients : [],
+      appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveApiCache(scope: string | undefined, payload: { patients: Patient[]; appointments: Appointment[] }) {
+  try {
+    localStorage.setItem(apiCacheKey(scope), JSON.stringify(payload));
+  } catch {
+    // ignore storage failures
+  }
+}
+
+async function safeApi<T>(promise: Promise<T>) {
+  try {
+    const data = await promise;
+    return { ok: true as const, data };
+  } catch (error) {
+    console.warn('API hydration error:', error);
+    return { ok: false as const, error };
+  }
+}
+
 function fromApiStatus(value: string): 'Actif' | 'Inactif' {
   return value === 'Actif' || value === 'Inactif' ? value : 'Actif';
+}
+
+const emptyRemoteState: AppState = {
+  ...initialState,
+  patients: [],
+  appointments: [],
+};
+
+function sortAppointments(items: Appointment[]) {
+  return [...items].sort((a, b) => `${b.date || ''} ${b.time}`.localeCompare(`${a.date || ''} ${a.time}`));
 }
 
 function fromApiPatient(raw: any, idx: number): Patient {
@@ -192,16 +253,26 @@ function splitName(fullName?: string): { firstName: string; lastName: string } {
 
 function fromApiAppointment(raw: any): Appointment {
   const startsAt = String(raw?.starts_at || '');
-  const hhmm = startsAt.includes('T') ? startsAt.split('T')[1]?.slice(0, 5) : startsAt.slice(0, 5);
-  const date = startsAt.includes('T') ? startsAt.split('T')[0] : startsAt.slice(0, 10);
+  let hhmm = startsAt.includes('T') ? startsAt.split('T')[1]?.slice(0, 5) : startsAt.slice(0, 5);
+  let date = startsAt.includes('T') ? startsAt.split('T')[0] : startsAt.slice(0, 10);
+  if (startsAt) {
+    const localStart = new Date(startsAt);
+    if (!Number.isNaN(localStart.getTime())) {
+      hhmm = formatLocalTime(localStart);
+      date = formatLocalDate(localStart);
+    }
+  }
   const apiStatus = String(raw?.status || '').toLowerCase();
   const source: 'patient' | 'staff' =
     String(raw?.source || '').toLowerCase() === 'patient' || String(raw?.requested_by_email || '').trim()
       ? 'patient'
       : 'staff';
-  const patientRaw = String(raw?.patient_name || raw?.patient || 'Patient');
+  const patientRawValue = raw?.patient_name ?? raw?.patient ?? 'Patient';
+  const patientRaw = patientRawValue === null || patientRawValue === undefined ? 'Patient' : String(patientRawValue);
   const patientLabel = patientRaw.includes(' - ') ? patientRaw.split(' - ').slice(1).join(' - ').trim() || patientRaw : patientRaw;
-  const doctorRaw = String(raw?.doctor_name || raw?.doctor || '').trim();
+  const doctorValue = raw?.doctor_name ?? raw?.doctor;
+  let doctorRaw = doctorValue === null || doctorValue === undefined ? '' : String(doctorValue).trim();
+  if (doctorRaw.toLowerCase() === 'null' || doctorRaw.toLowerCase() === 'none') doctorRaw = '';
 
   let status: Appointment['status'] = 'Planifie';
   if (apiStatus === 'confirme') status = 'Confirme';
@@ -265,6 +336,15 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
     [token],
   );
 
+  const refreshAppointments = useCallback(async () => {
+    if (backendMode !== "api" || !token) return;
+    const raw = role === "patient"
+      ? await djangoApi.listPatientAppointments(apiConfig)
+      : await djangoApi.listAppointments(apiConfig);
+    const appointments = sortAppointments((raw as any[]).map((a) => fromApiAppointment(a)));
+    setState((prev) => ({ ...prev, appointments }));
+  }, [apiConfig, backendMode, role, token]);
+
   const withAudit = (draft: AppState, action: string, target?: string, details?: string) => {
     const audit: AuditEntry = {
       id: uid('audit'),
@@ -286,6 +366,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
     let mounted = true;
 
     if (!authenticated) {
+      setState(backendMode === 'api' ? emptyRemoteState : initialState);
+      setSelectedPatientId(null);
       setLoaded(true);
       return () => {
         mounted = false;
@@ -294,6 +376,8 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
 
     // Avoid expensive/unauthorized API hydration before login.
     if (backendMode === 'api' && !token) {
+      setState(emptyRemoteState);
+      setSelectedPatientId(null);
       setLoaded(true);
       return () => {
         mounted = false;
@@ -301,38 +385,66 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
     }
 
     if (backendMode === 'api') {
-      // In API mode, the source of truth is PostgreSQL.
-      // Reset local patient/appointment views before hydration to avoid mock bleed-through.
-      setState((prev) => ({ ...prev, patients: [], appointments: [] }));
+      const cached = loadApiCache(storageScope);
+      if (cached && (cached.patients.length || cached.appointments.length)) {
+        setState((prev) => ({
+          ...prev,
+          patients: cached.patients.length ? cached.patients : prev.patients,
+          appointments: cached.appointments.length ? cached.appointments : prev.appointments,
+        }));
+      } else {
+        setState(emptyRemoteState);
+      }
 
       if (role === 'patient') {
         Promise.all([
-          djangoApi.getMyPatientProfile(apiConfig).catch(() => null),
-          djangoApi.listPatientAppointments(apiConfig).catch(() => []),
+          safeApi(djangoApi.getMyPatientProfile(apiConfig)),
+          safeApi(djangoApi.listPatientAppointments(apiConfig)),
           loadSelectedPatientId(storageScope),
-        ]).then(([apiPatient, apiAppointments, selectedId]) => {
+        ]).then(([apiPatientResult, apiAppointmentsResult, selectedId]) => {
           if (!mounted) return;
-          const patients = apiPatient ? [fromApiPatient(apiPatient, 0)] : [];
-          const appointments = (apiAppointments as any[]).map((a) => fromApiAppointment(a));
-          const validSelectedId =
-            selectedId && patients.some((p) => p.id === selectedId) ? selectedId : patients[0]?.id || null;
-          setState((prev) => ({ ...prev, patients, appointments }));
-          setSelectedPatientId(validSelectedId);
+          const nextPatients =
+            apiPatientResult.ok && apiPatientResult.data
+              ? [fromApiPatient(apiPatientResult.data, 0)]
+              : null;
+          const nextAppointments = apiAppointmentsResult.ok
+            ? sortAppointments((apiAppointmentsResult.data as any[]).map((a) => fromApiAppointment(a)))
+            : null;
+          setState((prev) => ({
+            ...prev,
+            patients: nextPatients ?? prev.patients,
+            appointments: nextAppointments ?? prev.appointments,
+          }));
+          if (nextPatients) {
+            const validSelectedId =
+              selectedId && nextPatients.some((p) => p.id === selectedId) ? selectedId : nextPatients[0]?.id || null;
+            setSelectedPatientId(validSelectedId);
+          }
           setLoaded(true);
         });
       } else {
         Promise.all([
-          djangoApi.listPatients(apiConfig).catch(() => []),
-          djangoApi.listAppointments(apiConfig).catch(() => []),
+          safeApi(djangoApi.listPatients(apiConfig)),
+          safeApi(djangoApi.listAppointments(apiConfig)),
           loadSelectedPatientId(storageScope),
-        ]).then(([apiPatients, apiAppointments, selectedId]) => {
+        ]).then(([apiPatientsResult, apiAppointmentsResult, selectedId]) => {
           if (!mounted) return;
-          const patients = (apiPatients as any[]).map((p, idx) => fromApiPatient(p, idx));
-          const appointments = (apiAppointments as any[]).map((a) => fromApiAppointment(a));
-          const validSelectedId =
-            selectedId && patients.some((p) => p.id === selectedId) ? selectedId : patients[0]?.id || null;
-          setState((prev) => ({ ...prev, patients, appointments }));
-          setSelectedPatientId(validSelectedId);
+          const nextPatients = apiPatientsResult.ok
+            ? (apiPatientsResult.data as any[]).map((p, idx) => fromApiPatient(p, idx))
+            : null;
+          const nextAppointments = apiAppointmentsResult.ok
+            ? sortAppointments((apiAppointmentsResult.data as any[]).map((a) => fromApiAppointment(a)))
+            : null;
+          setState((prev) => ({
+            ...prev,
+            patients: nextPatients ?? prev.patients,
+            appointments: nextAppointments ?? prev.appointments,
+          }));
+          if (nextPatients) {
+            const validSelectedId =
+              selectedId && nextPatients.some((p) => p.id === selectedId) ? selectedId : nextPatients[0]?.id || null;
+            setSelectedPatientId(validSelectedId);
+          }
           setLoaded(true);
         });
       }
@@ -368,6 +480,11 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
     if (!loaded) return;
     saveAppState(state, storageScope);
   }, [loaded, state, storageScope]);
+
+  useEffect(() => {
+    if (!loaded || backendMode !== 'api') return;
+    saveApiCache(storageScope, { patients: state.patients, appointments: state.appointments });
+  }, [backendMode, loaded, state.appointments, state.patients, storageScope]);
 
   useEffect(() => {
     if (!loaded) return;
@@ -409,6 +526,7 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
       patients: state.patients,
       selectedPatient,
       appointments: state.appointments,
+      refreshAppointments,
       conversations: state.conversations,
       messages: state.messages,
       auditLogs: state.auditLogs,
@@ -564,7 +682,19 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
             status: toApiAppointmentStatus(input.status || 'Planifie'),
           });
           const mapped = fromApiAppointment(raw as any);
-          setState((prev) => withAudit({ ...prev, appointments: [mapped, ...prev.appointments] }, 'appointment_create', String(mapped.id), mapped.patient));
+          setState((prev) =>
+            withAudit(
+              { ...prev, appointments: sortAppointments([mapped, ...prev.appointments.filter((item) => item.id !== mapped.id)]) },
+              'appointment_create',
+              String(mapped.id),
+              mapped.patient,
+            ),
+          );
+          try {
+            await refreshAppointments();
+          } catch {
+            // keep optimistic local state if resync fails temporarily
+          }
           return;
         }
 
@@ -605,8 +735,18 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           });
           const mapped = fromApiAppointment(raw as any);
           setState((prev) =>
-            withAudit({ ...prev, appointments: [mapped, ...prev.appointments] }, 'appointment_request', String(mapped.id), mapped.patient),
+            withAudit(
+              { ...prev, appointments: sortAppointments([mapped, ...prev.appointments.filter((item) => item.id !== mapped.id)]) },
+              'appointment_request',
+              String(mapped.id),
+              mapped.patient,
+            ),
           );
+          try {
+            await refreshAppointments();
+          } catch {
+            // keep optimistic local state if resync fails temporarily
+          }
           return;
         }
 
@@ -650,8 +790,25 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
             withAudit(
               {
                 ...prev,
-                appointments: prev.appointments.map((a) =>
-                  a.id === id ? { ...a, doctor: doctorName || mapped.doctor, status: status || mapped.status } : a,
+                appointments: sortAppointments(
+                  prev.appointments.map((a) =>
+                    a.id === id
+                      ? {
+                          ...a,
+                          date: mapped.date,
+                          time: mapped.time,
+                          patient: mapped.patient,
+                          patientEmail: mapped.patientEmail,
+                          doctor: doctorName || mapped.doctor,
+                          reason: mapped.reason,
+                          status: status || mapped.status,
+                          objective: mapped.objective,
+                          symptoms: mapped.symptoms,
+                          concerns: mapped.concerns,
+                          source: mapped.source,
+                        }
+                      : a,
+                  ),
                 ),
               },
               'appointment_assign',
@@ -659,6 +816,11 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
               doctorName,
             ),
           );
+          try {
+            await refreshAppointments();
+          } catch {
+            // keep optimistic local state if resync fails temporarily
+          }
           return;
         }
         setState((prev) => {
@@ -681,12 +843,33 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
           const mapped = fromApiAppointment(updatedRaw as any);
           setState((prev) =>
             withAudit(
-              { ...prev, appointments: prev.appointments.map((a) => (a.id === id ? { ...a, status: mapped.status } : a)) },
+              {
+                ...prev,
+                appointments: sortAppointments(
+                  prev.appointments.map((a) =>
+                    a.id === id
+                      ? {
+                          ...a,
+                          date: mapped.date,
+                          time: mapped.time,
+                          status: mapped.status,
+                          doctor: mapped.doctor,
+                          reason: mapped.reason,
+                        }
+                      : a,
+                  ),
+                ),
+              },
               'appointment_status',
               String(id),
               status,
             ),
           );
+          try {
+            await refreshAppointments();
+          } catch {
+            // keep optimistic local state if resync fails temporarily
+          }
           return;
         }
         setState((prev) =>
@@ -702,6 +885,11 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
         if (state.system.readOnlyMode) return Promise.reject(new Error('Mode lecture seule actif.'));
         if (backendMode === 'api') {
           await djangoApi.deleteAppointment(apiConfig, id);
+          try {
+            await refreshAppointments();
+          } catch {
+            // fallback to local optimistic removal below
+          }
         }
         setState((prev) => withAudit({ ...prev, appointments: prev.appointments.filter((a) => a.id !== id) }, 'appointment_delete', String(id)));
       },
@@ -806,7 +994,7 @@ export function AppDataProvider({ children, storageScope }: { children: ReactNod
         setState((prev) => withAudit({ ...prev, system: { ...prev.system, readOnlyMode: false, invalidImportAttempts: 0 } }, 'readonly_disabled'));
       },
     }),
-    [apiConfig, backendMode, loaded, selectedPatient, state, storageScope],
+    [apiConfig, backendMode, loaded, refreshAppointments, selectedPatient, state, storageScope],
   );
 
   return <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>;
@@ -817,6 +1005,13 @@ export function useAppData() {
   if (!context) throw new Error('useAppData must be used within AppDataProvider');
   return context;
 }
+
+
+
+
+
+
+
 
 
 
